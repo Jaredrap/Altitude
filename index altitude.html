@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altitude game maker</title>
+<meta name="claude:search" content="A custom guessing-game maker: write rounds, each with a short recap shown after the reveal, that either name an answer closest to a target number or guess a hidden number outright, set your own scoring tiers, then play it. Each answer is graded by how close it lands to the target and an animated plane takes off from a Philadelphia skyline, climbs past mountains and clouds toward the stars, and slowly loses altitude while the timer runs. Bright sky-blue game screen with a tidy editor tab, a play tab with a countdown ring, number-line reveals and an autotype shortcut for screen recordings. Similar to daily estimation games like Jetish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bright, playful game-show for a work recap. IDEA: a flight-deck altimeter — each answer is a climb.
+   PICTURE: living sky — drifting clouds, a bobbing plane with contrail, sky darkens to stars as you climb.
+   COLOUR: sky blue field, white cards, runway orange accent. TYPE: Rubik display + Inter body.
+   LAYOUT: tabs (Make / Play); play = sky left, question card right; stacks under 760px. */
+:root{color-scheme:light dark;--bg:light-dark(#d9ecff,#0a1630);--card:light-dark(#ffffff,#13244a);--soft:light-dark(#eef5ff,#0e1d3e);--ink:light-dark(#0b1b33,#eef4ff);--mut:light-dark(#4a5d7a,#a9bbd8);--line:light-dark(#cfdff3,#284275);--sky:light-dark(#4a95ff,#1b3f86);--sky2:light-dark(#b5dcff,#12306a);--acc:#ff7a1a;--accInk:#2a1200}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Rubik,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 16px;font-weight:600;transition:transform .15s,background .2s}
+button:hover:not(:disabled){transform:translateY(-1px)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}.ghost{border-color:transparent;background:transparent;color:var(--mut)}
+input,select,textarea{min-height:44px;font-size:16px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:8px 12px;width:100%}
+label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:4px}
+.sr{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800}
+.brand svg{animation:bob 3s ease-in-out infinite}
+.tabs{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:14px}
+.tabs button{border:0;background:transparent;min-width:88px}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.note{font-size:13px;color:var(--mut);margin:0}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="brand disp"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 38l50-20c4-1.5 7 2 4 5L40 36l-6 18-6-2 2-14-14 4-6 6-4-2 4-8z" fill="var(--acc)"/></svg>Altitude</div>
+    <nav class="tabs" role="tablist" aria-label="Mode">
+      <button id="tabMake" role="tab" aria-selected="true">Make</button>
+      <button id="tabPlay" role="tab" aria-selected="false">Play</button>
+    </nav>
+  </header>
+
+<style>
+.play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch}
+.skybox{position:relative;border-radius:24px;overflow:hidden;min-height:540px;background:linear-gradient(to top,var(--sky2),var(--sky))}
+.space{position:absolute;inset:0;background:linear-gradient(#060b2a,#14246a 55%,transparent);opacity:0;transition:opacity 1.4s;z-index:1}
+.world{position:absolute;left:0;right:0;bottom:0;transition:transform 1.4s cubic-bezier(.2,.8,.2,1);z-index:0}
+.world>*{position:absolute;left:0;right:0}
+.cloud{left:100%;right:auto;height:30px;border-radius:999px;background:light-dark(#fff,#3a5aa0);opacity:.9;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:44%;height:180%;left:16%;bottom:20%}.cloud::after{width:30%;height:140%;left:52%;bottom:25%}
+@keyframes drift{to{left:-40%}}
+.gnd{bottom:0;height:70px;background:light-dark(#5cb874,#1d4a33)}
+.rwy{position:absolute;left:8%;right:24%;bottom:22px;height:14px;background:#33384a;border-radius:3px;background-image:repeating-linear-gradient(90deg,transparent 0 18px,#f2f2f2 18px 36px);background-size:100% 3px;background-repeat:no-repeat;background-position:center}
+.tag{position:absolute;font:700 11px Inter;letter-spacing:.04em;color:#0b1b33;background:rgba(255,255,255,.85);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.mline{height:0;border-top:2px dashed rgba(255,255,255,.45)}.mline span{position:absolute;left:12px;top:-20px;font:600 12px Inter;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.starsW{top:0;height:22%;background-image:radial-gradient(2px 2px at 12% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 18%,#fff,transparent),radial-gradient(2px 2px at 45% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 50%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 80%,#fff,transparent),radial-gradient(2px 2px at 58% 38%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 22% 8%,#fff,transparent);opacity:.95}
+.jet{height:3px;width:46%;left:auto!important;background:linear-gradient(to left,rgba(255,255,255,.9),transparent);animation:jet 14s linear infinite}
+@keyframes jet{from{transform:translateX(120%)}to{transform:translateX(-260%)}}
+.birds{animation:drift2 22s linear infinite}@keyframes drift2{from{transform:translateX(70%)}to{transform:translateX(-70%)}}
+.pl{position:absolute;left:50%;width:130px;margin-left:-65px;bottom:44px;transition:bottom 1.4s cubic-bezier(.2,.8,.2,1);z-index:3}
+.pl .tilt{transition:transform .7s ease}.skybox.climb .pl .tilt{transform:rotate(-12deg)}
+.pl svg{display:block;width:100%;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 8px rgba(0,0,0,.22))}
+.trail{position:absolute;right:88%;top:46%;height:4px;width:0;border-radius:4px;background:linear-gradient(to left,rgba(255,255,255,.95),transparent);transition:width .6s}
+.skybox.climb .trail,.pl.flying .trail{width:220px}
+.alt{position:absolute;right:14px;top:14px;background:rgba(11,27,51,.82);color:#fff;border-radius:14px;padding:10px 14px;text-align:right;z-index:4}
+.alt b{display:block;font:800 clamp(26px,4vw,36px) Rubik;font-variant-numeric:tabular-nums}
+.alt span{font-size:12px;opacity:.85}
+</style>
+  <section id="playView" hidden>
+    <div class="play">
+      <div class="skybox" id="sky" role="img" aria-label="Plane altitude">
+        <div class="world" id="world" aria-hidden="true">
+          <div class="starsW"></div>
+          <div style="top:5%;left:auto;right:16%;width:34px;height:34px;border-radius:50%;background:#f4f1de;box-shadow:0 0 24px #f4f1de"></div>
+          <div class="jet" style="top:24%"></div>
+          <div class="mline" id="m2"><span>30,000 ft</span></div>
+          <div class="mline" id="m1"><span>20,000 ft</span></div>
+          <div class="mline" id="m0"><span>10,000 ft</span></div>
+          <div class="cloud" style="width:170px;bottom:58%;animation-duration:34s;animation-delay:-6s"></div>
+          <div class="cloud" style="width:120px;bottom:55%;animation-duration:27s;animation-delay:-18s;opacity:.8"></div>
+          <div class="cloud" style="width:200px;bottom:51%;animation-duration:40s;animation-delay:-25s"></div>
+          <div class="cloud" style="width:90px;bottom:47%;animation-duration:22s;animation-delay:-9s;opacity:.7"></div>
+          <div class="cloud" style="width:140px;bottom:42%;animation-duration:30s;animation-delay:-14s;opacity:.85"></div>
+          <div style="bottom:calc(31% - 70px);height:72px;background:linear-gradient(to top,transparent,light-dark(#ffffff,#3a5aa0))"></div>
+          <svg style="bottom:31%;height:230px;width:100%" viewBox="0 0 400 130" preserveAspectRatio="none">
+            <path d="M0 130V78l40-38 30 26 45-50 40 42 35-30 45 46 40-38 50 48 35-24 40 32v54z" style="fill:light-dark(#8aa6cc,#2a4370)"/>
+            <path d="M115 16l-14 16 8-2 6 6 6-6 9 3z M275 42l-12 12 7-1 5 4 5-4 7 1z" style="fill:light-dark(#f4f8ff,#9fb3d6)"/>
+            <path d="M0 130V96l55-30 40 22 50-36 45 34 40-22 55 30 45-26 70 40v22z" style="fill:light-dark(#5f9478,#1f4a3c)"/>
+            <path d="M0 130v-26q20-12 40 0q18-14 38 0q22-12 42 0q20-14 40 0q22-12 44 0q18-14 40 0q22-12 42 0q20-14 40 0q20-12 40 0q20-14 40 0q20-12 40 0v26z" style="fill:light-dark(#ffffff,#3a5aa0)"/>
+          </svg>
+          <span class="tag" style="bottom:calc(31% + 170px);left:10%;right:auto">Over the Poconos</span>
+          <div class="cloud" style="width:110px;bottom:20%;animation-duration:24s;animation-delay:-4s"></div>
+          <div class="cloud" style="width:80px;bottom:15%;animation-duration:18s;animation-delay:-11s;opacity:.75"></div>
+          <svg class="birds" style="bottom:10%;height:30px;width:100%" viewBox="0 0 400 30"><g fill="none" stroke="#24344f" stroke-width="2" stroke-linecap="round"><path d="M180 14q6-6 12 0q6-6 12 0"/><path d="M206 6q4-4 8 0q4-4 8 0"/><path d="M168 22q4-4 8 0q4-4 8 0"/></g></svg>
+          <svg style="bottom:68px;height:200px;width:100%" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet">
+            <g style="fill:light-dark(#7c9cc8,#2e4672)">
+              <rect x="0" y="156" width="26" height="30"/><rect x="24" y="146" width="20" height="40"/><rect x="104" y="150" width="22" height="36"/><rect x="128" y="138" width="18" height="48"/><rect x="286" y="146" width="24" height="40"/><rect x="232" y="128" width="16" height="58"/>
+            </g>
+            <g style="fill:light-dark(#3e5f8f,#22365c)">
+              <rect x="46" y="140" width="72" height="46"/><rect x="74" y="96" width="20" height="44"/><path d="M74 96q10-22 20 0z"/><rect x="83" y="64" width="2" height="12"/><circle cx="84" cy="62" r="2.6"/>
+              <rect x="150" y="60" width="28" height="126"/><path d="M150 60l14-24 14 24z"/><rect x="163.2" y="10" width="1.6" height="28"/>
+              <rect x="184" y="84" width="22" height="102"/><path d="M184 84l11-18 11 18z"/><rect x="194.3" y="44" width="1.4" height="24"/>
+              <path d="M212 186V50l14-14 14 14v136z"/>
+              <rect x="252" y="30" width="30" height="156"/><rect x="258" y="18" width="18" height="14"/>
+            </g>
+            <g style="fill:light-dark(#5e83b8,#34517f)"><rect x="46" y="140" width="6" height="46"/><rect x="74" y="96" width="4" height="44"/><rect x="150" y="60" width="6" height="126"/><rect x="212" y="50" width="5" height="136"/><rect x="252" y="30" width="6" height="156"/></g>
+            <g style="fill:light-dark(#fff6c8,#ffe08a)" opacity=".8"><rect x="81" y="104" width="6" height="6" rx="3"/></g>
+            <rect x="0" y="184" width="400" height="16" style="fill:light-dark(#2f6fa8,#1b3b66)"/>
+            <g stroke="#2f6fd6" fill="none" stroke-linecap="round"><path d="M314 172h86" stroke-width="3"/><path d="M340 186v-56M384 186v-56" stroke-width="4"/><path d="M314 166L340 130Q362 172 384 130L400 150" stroke-width="2"/>
+              <path d="M350 146v26M362 151v21M374 146v26" stroke-width="1"/></g>
+          </svg>
+          <span class="tag" style="bottom:44px;left:auto;right:8%">PHL</span>
+          <div class="gnd"><div class="rwy"></div></div>
+        </div>
+        <div class="space" id="space"></div>
+        <div class="pl" id="plane"><div class="tilt"><div class="trail"></div>
+          <svg viewBox="0 0 160 70" aria-hidden="true">
+            <path d="M8 40c0-6 6-10 14-10h96c18 0 30 6 34 10-4 4-16 10-34 10H22c-8 0-14-4-14-10z" fill="#fff"/>
+            <path d="M8 40c0 6 6 10 14 10h96c18 0 30-6 34-10z" fill="#d7e2f2"/>
+            <path d="M70 40L46 66h16l34-26z" fill="var(--acc)"/><path d="M70 40L52 14h12l30 26z" fill="#e2690f"/>
+            <path d="M14 36L6 14h12l16 22z" fill="var(--acc)"/>
+            <g fill="#3d8bfd"><circle cx="80" cy="37" r="3"/><circle cx="90" cy="37" r="3"/><circle cx="100" cy="37" r="3"/><circle cx="110" cy="37" r="3"/><path d="M132 33h10l6 5h-16z"/></g>
+          </svg></div></div>
+        <div class="alt"><b id="altNum">0</b><span>feet</span></div>
+      </div>
+
+<style>
+.qcard{background:var(--card);border-radius:24px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:18px;animation:rise .5s ease}
+.meta{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.dots i{width:28px;height:8px;border-radius:999px;background:var(--line);transition:background .4s}.dots i.done{background:var(--ink)}.dots i.now{background:var(--acc)}
+.ring{position:relative;width:64px;height:64px;flex:none}.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}.ring .trk{stroke:var(--line)}.ring .prog{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 20px Rubik;font-variant-numeric:tabular-nums}
+.ring.low{animation:pulse .6s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(1.08)}}
+.target{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.target b{font:800 clamp(52px,8vw,84px) Rubik;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1}
+.target span{font-size:18px;color:var(--mut);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{flex:1 1 220px;font-size:20px;font-family:Rubik;min-height:56px}.row .pri{min-height:56px;padding:0 24px;font-size:17px}
+.reveal{border-radius:18px;background:var(--soft);padding:20px;display:none;gap:12px;flex-direction:column;position:relative;overflow:hidden}
+.reveal.on{display:flex;animation:rise .4s ease}
+.grade{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grade .g{font:800 30px Rubik;animation:pop .55s cubic-bezier(.3,1.6,.5,1) both .9s}
+.grade .p{font:800 38px Rubik;color:var(--acc);animation:pop .55s cubic-bezier(.3,1.6,.5,1) both 1.05s}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+.ansline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.val{font:700 clamp(26px,4vw,36px) Rubik;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nl{position:relative;height:64px;margin:0 8px}
+.nl .track{position:absolute;left:0;right:0;top:30px;height:6px;border-radius:6px;background:var(--line)}
+.mk{position:absolute;top:0;bottom:0;width:0;transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.mk::before{content:"";position:absolute;left:-7px;top:26px;width:14px;height:14px;border-radius:50%}
+.mk span{position:absolute;left:0;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap}
+.mk.t::before{background:var(--acc);border-radius:3px;transform:rotate(45deg)}.mk.t span{top:0;color:var(--acc)}
+.mk.y::before{background:var(--ink)}.mk.y span{bottom:0}
+.burst i{position:absolute;left:50%;top:40%;width:10px;height:10px;border-radius:2px;animation:fly 1s ease-out forwards 1s;opacity:0}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(260deg)}}
+.final ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.final li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:12px 16px;animation:rise .45s ease both;animation-delay:var(--d)}
+.final li span{color:var(--mut);font-size:14px;white-space:nowrap}
+@media(max-width:760px){.play{grid-template-columns:minmax(0,1fr)}.skybox{min-height:320px}.pl{width:90px;margin-left:-45px}}
+</style>
+      <div class="qcard" id="qcard">
+        <div class="meta"><div><div class="lbl" id="roundLbl">Round 1 of 3</div><div class="dots" id="dots"></div></div>
+          <div class="ring" id="ring" role="timer" aria-label="Time left"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="27"/><circle class="prog" id="ringProg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg><b id="ringNum">25</b></div></div>
+        <h2 id="qPrompt" style="font-size:clamp(26px,3.4vw,36px)"></h2>
+        <div class="target"><span id="qLbl">Target</span><b id="qTarget">0</b><span id="qUnit"></span></div>
+        <form id="ansForm" autocomplete="off">
+          <div class="row"><label for="ans" class="sr">Your answer</label><input id="ans" placeholder="Type your answer"><button class="pri" id="goBtn" type="submit">Lock it in</button></div>
+          <button id="autoBtn" class="ghost" type="button" style="min-height:36px;padding:0 4px;margin-top:6px;font-size:13px">Autotype scripted answer (or press Enter on an empty box)</button>
+        </form>
+        <div class="reveal" id="reveal" aria-live="polite">
+          <div class="burst" id="burst" aria-hidden="true"></div>
+          <div class="grade"><span class="g" id="rGrade"></span><span class="p" id="rPts"></span></div>
+          <div class="ansline"><span id="rAns" style="font-weight:600;font-size:18px"></span><span class="val" id="rVal"></span></div>
+          <div class="nl" id="nl"><div class="track"></div></div>
+          <p class="note" id="rNote"></p>
+          <div class="recap" id="rRecap" hidden><span class="lbl" style="margin:0">The story</span><p id="rRecapT"></p></div>
+          <div class="row"><button class="pri" id="nextBtn" type="button">Next round</button></div>
+        </div>
+      </div>
+
+      <div class="qcard final" id="finalCard" hidden>
+        <p class="note">Flight complete</p>
+        <h2 id="fTitle" style="font-size:clamp(32px,5vw,48px)"></h2>
+        <div class="target"><b id="fAlt">0</b><span>feet</span></div>
+        <p id="fPts" style="margin:0;font-weight:600"></p>
+        <ol id="fList"></ol>
+        <div class="row"><button class="pri" id="againBtn" type="button">Fly again</button><button id="editBtn" type="button">Edit game</button></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+.make{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.panel{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.rc{animation:rise .35s ease both}
+.grid3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--accInk);font:800 17px Rubik;margin-right:10px}
+.rhead h3{font-size:20px;display:flex;align-items:center}
+.ahead,.ans{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr) 40px;gap:8px;align-items:center}
+.ahead span{font-size:12px;font-weight:600;color:var(--mut)}
+.ans input{min-height:40px;padding:6px 10px}
+.ans button,.tools button{padding:0;width:40px;min-height:40px;border:0;background:var(--soft)}
+.tools{display:flex;gap:6px}
+.add{border-style:dashed;background:transparent;color:var(--mut)}
+.tiers{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr);gap:6px;font-size:14px;align-items:center}
+.tiers .h{font-size:12px;font-weight:600;color:var(--mut)}.tiers input{min-height:38px;padding:4px 8px;font-size:15px}.tiers .any{color:var(--mut);padding-left:8px}
+.seg{display:inline-flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;flex-wrap:wrap}.seg button{border:0;background:transparent;min-height:38px;font-size:14px}.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+textarea{min-height:90px;font:12px/1.4 ui-monospace,monospace}
+.rcx textarea{font:15px/1.45 Inter,sans-serif;min-height:68px;resize:vertical}
+.recap{border-radius:14px;background:var(--card);padding:14px 16px;animation:rise .5s ease both 1.5s}.recap p{margin:4px 0 0;font-size:17px;line-height:1.5}
+@media(max-width:860px){.make{grid-template-columns:minmax(0,1fr)}.side{position:static!important}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>div:first-child{grid-column:1/-1}.ahead,.ans{grid-template-columns:minmax(0,1fr) 88px 40px}.alts{display:none}}
+</style>
+  <section id="makeView">
+    <div class="make">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="panel">
+          <div class="grid3">
+            <div><label for="gTitle">Game title</label><input id="gTitle"></div>
+            <div><label for="gTimer">Timer</label><select id="gTimer"><option value="15">15 s</option><option value="25">25 s</option><option value="40">40 s</option><option value="60">60 s</option><option value="0">Off</option></select></div>
+            <div><span class="lbl">Rounds</span><div id="gRounds" style="font:800 28px Rubik;line-height:44px">3</div></div>
+          </div>
+          <p class="note">Sample content from a lab-ops year — numbers are placeholders, swap in your real ones.</p>
+          <p class="note" id="saveSt" aria-live="polite" style="font-weight:600"></p>
+          <button id="useRepo" type="button" hidden>Load the GitHub version instead</button>
+        </div>
+        <div id="rounds" style="display:flex;flex-direction:column;gap:16px"></div>
+        <button id="addRound" class="add" type="button">+ Add round</button>
+      </div>
+      <aside class="panel side" style="position:sticky;top:16px">
+        <button class="pri" id="playNow" type="button" style="min-height:56px;font-size:18px">Play it now</button>
+        <div><h3 style="font-size:18px;margin-bottom:4px">Scoring</h3>
+          <p class="note" style="margin-bottom:8px">Points come from how far the answer lands from the target, as a % of the target. Edit any cell.</p>
+          <div class="tiers" id="tiers"></div>
+          <p class="note" style="margin-top:6px">Wrong or blank answers score 0. More points = higher climb.</p></div>
+        <div><label for="code">Game code — paste into game.json on GitHub to update both computers</label><textarea id="code" spellcheck="false"></textarea></div>
+        <div class="row" style="gap:6px"><button id="copyCode" type="button">Copy</button><button id="loadCode" type="button">Load</button><button id="resetSample" class="ghost" type="button">Reset sample</button></div>
+        <p class="note" id="msg" aria-live="polite"></p>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const KEY='altitude-game-v1';
+const SAMPLE={title:"Jared's 2026 Flight",timer:25,rounds:[
+ {prompt:"Name something the lab handled about this many of in 2026",target:1000,unit:"items",script:"Sample intakes",recap:"Every one of those now lands on the new Sample Intake board instead of a spreadsheet.",answers:[
+  {a:"Sample intakes",v:940,alt:"intakes, samples received"},{a:"Reagent orders",v:610,alt:"orders, purchase orders"},
+  {a:"Freezer box positions mapped",v:1300,alt:"box positions, freezer positions"},{a:"Labels printed",v:2400,alt:"labels, barcodes"}]},
+ {prompt:"Name a monday.com build, by number of automations in it",target:12,unit:"automations",script:"Stock Inventory board",recap:"Stock Inventory now logs burn rate on its own, so reorders happen before we run out.",answers:[
+  {a:"Stock Inventory board",v:14,alt:"stock inventory, inventory"},{a:"Sample Intakes v2",v:9,alt:"sample intake, intakes v2"},
+  {a:"Sample Locations board",v:6,alt:"sample locations, locations"},{a:"Order requests",v:4,alt:"orders board"}]},
+ {prompt:"Name a place samples live, by temperature",target:-80,unit:"°C",script:"-80 freezer",recap:"Every freezer box position is now mapped, so intakes get a storage spot automatically.",answers:[
+  {a:"-80 freezer",v:-80,alt:"minus 80, negative 80, -80"},{a:"-30 freezer",v:-30,alt:"minus 30, -30"},
+  {a:"4 degree fridge",v:4,alt:"fridge, cold room"},{a:"Liquid nitrogen",v:-196,alt:"ln2, dewar"},{a:"Jared's desk",v:21,alt:"desk, bench"}]},
+ {type:"number",prompt:"How many hours did the new intake workflow save the lab this year?",target:120,unit:"hours",script:"100",recap:"Next up for 2027: a LIMS pilot with DataMatrix labels.",answers:[]}
+],tiers:[{n:"Bullseye!",w:1,p:100},{n:"Super close",w:5,p:80},{n:"Close",w:15,p:60},{n:"Warm",w:35,p:35},{n:"Cold",w:null,p:10}]};
+const DEF_TIERS=SAMPLE.tiers;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:1});
+const CIRC=169.6;
+let game;
+try{game=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!game||!Array.isArray(game.rounds))game=structuredClone(SAMPLE);
+function fix(){if(!Array.isArray(game.tiers)||!game.tiers.length)game.tiers=structuredClone(DEF_TIERS);game.rounds.forEach(r=>{r.type=r.type||'answer';r.answers=r.answers||[]})}
+fix();
+const top=()=>Math.max(...game.tiers.map(t=>+t.p||0),1);
+function renderTiers(){$('tiers').innerHTML='<span class="h">Name</span><span class="h">Within %</span><span class="h">Points</span>'+game.tiers.map((t,k)=>`
+ <input aria-label="Tier ${k+1} name" data-k="${k}" data-tf="n" value="${esc(t.n)}">
+ ${t.w==null?'<span class="any">anything else</span>':`<input aria-label="Tier ${k+1} within percent" data-k="${k}" data-tf="w" type="number" step="any" min="0" value="${esc(t.w)}">`}
+ <input aria-label="Tier ${k+1} points" data-k="${k}" data-tf="p" type="number" step="1" min="0" value="${esc(t.p)}">`).join('')}
+$('tiers').addEventListener('input',e=>{const k=e.target.dataset.k,f=e.target.dataset.tf;if(k==null)return;game.tiers[+k][f]=f==='n'?e.target.value:parseFloat(e.target.value)||0;save()});
+let cloud=null,cloudReady=false,dirty=false,saveT;
+const saveSt=t=>{$('saveSt').textContent=t};
+function save(edit){try{localStorage.setItem(KEY,JSON.stringify(game))}catch(e){}$('code').value=JSON.stringify(game);$('gRounds').textContent=game.rounds.length;
+ if(edit===false)return;dirty=true;try{localStorage.setItem(KEY+'-edited','1')}catch(e){}saveSt('Edited on this browser — Copy the code into game.json on GitHub to use it everywhere.');
+ if(false){clearTimeout(saveT);saveSt('Saving…');saveT=setTimeout(()=>{cloud.set({game:JSON.stringify(game),at:Date.now()}).then(()=>saveSt('Saved to your Claude account — opens the same on any device.')).catch(()=>saveSt("Couldn't reach your account — saved on this device only for now."))},700)}}
+
+/* ---------- Make ---------- */
+function renderMake(persist=true){
+ $('gTitle').value=game.title;$('gTimer').value=String(game.timer);
+ $('rounds').innerHTML=game.rounds.map((r,i)=>`<div class="panel rc" data-r="${i}">
+  <div class="rhead"><h3><span class="num">${i+1}</span>Round ${i+1}</h3><div class="tools">
+   <button type="button" data-act="up" aria-label="Move round up">↑</button><button type="button" data-act="down" aria-label="Move round down">↓</button><button type="button" data-act="del" aria-label="Delete round">✕</button></div></div>
+  <div class="seg" role="group" aria-label="Round type"><button type="button" data-act="type" data-v="answer" aria-pressed="${r.type!=='number'}">Name an answer</button><button type="button" data-act="type" data-v="number" aria-pressed="${r.type==='number'}">Guess a number</button></div>
+  ${r.type==='number'?`
+  <div><label for="p${i}">Question</label><input id="p${i}" data-f="prompt" value="${esc(r.prompt)}" placeholder="How many…"></div>
+  <div class="grid3"><div><label for="s${i}">Scripted guess (for Autotype)</label><input id="s${i}" data-f="script" inputmode="decimal" value="${esc(r.script)}" placeholder="optional"></div>
+   <div><label for="t${i}">Correct number</label><input id="t${i}" data-f="target" type="number" step="any" value="${esc(r.target)}"></div>
+   <div><label for="u${i}">Unit</label><input id="u${i}" data-f="unit" value="${esc(r.unit)}"></div></div>
+  <div class="rcx"><label for="rc${i}">Recap — shows after the reveal</label><textarea id="rc${i}" data-f="recap" placeholder="A line or two on the story behind this one">${esc(r.recap)}</textarea></div>
+  <p class="note">The player types a number. The correct number stays hidden until they lock in.</p></div>`:`
+  <div><label for="p${i}">Prompt</label><input id="p${i}" data-f="prompt" value="${esc(r.prompt)}" placeholder="Name a…"></div>
+  <div class="grid3"><div><label for="s${i}">Scripted answer (for Autotype)</label><select id="s${i}" data-f="script"><option value="">None</option>${r.answers.filter(a=>a.a).map(a=>`<option ${a.a===r.script?'selected':''}>${esc(a.a)}</option>`).join('')}</select></div>
+   <div><label for="t${i}">Target</label><input id="t${i}" data-f="target" type="number" step="any" value="${esc(r.target)}"></div>
+   <div><label for="u${i}">Unit</label><input id="u${i}" data-f="unit" value="${esc(r.unit)}"></div></div>
+  <div class="rcx"><label for="rc${i}">Recap — shows after the reveal</label><textarea id="rc${i}" data-f="recap" placeholder="A line or two on the story behind this one">${esc(r.recap)}</textarea></div>
+  <div class="ahead" aria-hidden="true"><span>Answer</span><span>Value</span><span class="alts">Other spellings</span><span></span></div>
+  ${r.answers.map((a,j)=>`<div class="ans" data-a="${j}">
+   <input aria-label="Answer ${j+1}" data-af="a" value="${esc(a.a)}">
+   <input aria-label="Value for answer ${j+1}" data-af="v" type="number" step="any" value="${esc(a.v)}">
+   <input class="alts" aria-label="Other spellings for answer ${j+1}" data-af="alt" value="${esc(a.alt)}" placeholder="comma separated">
+   <button type="button" data-act="delA" aria-label="Remove answer ${j+1}">✕</button></div>`).join('')}
+  <button type="button" class="add" data-act="addA">+ Add answer</button></div>`}`).join('');
+ renderTiers();save(persist);
+}
+$('gTitle').oninput=e=>{game.title=e.target.value;save()};
+$('gTimer').onchange=e=>{game.timer=+e.target.value;save()};
+$('rounds').addEventListener('input',e=>{
+ const rEl=e.target.closest('[data-r]');if(!rEl)return;const r=game.rounds[+rEl.dataset.r];
+ const f=e.target.dataset.f,af=e.target.dataset.af;
+ if(f)r[f]=f==='target'?parseFloat(e.target.value):e.target.value;
+ if(af){const a=r.answers[+e.target.closest('[data-a]').dataset.a];a[af]=af==='v'?parseFloat(e.target.value):e.target.value}
+ save();
+});
+$('rounds').addEventListener('change',e=>{if(e.target.dataset.af==='a'){const y=scrollY;renderMake();scrollTo(0,y)}});
+$('rounds').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');if(!b)return;const i=+b.closest('[data-r]').dataset.r,R=game.rounds,act=b.dataset.act;
+ if(act==='up'&&i>0)[R[i-1],R[i]]=[R[i],R[i-1]];
+ if(act==='down'&&i<R.length-1)[R[i+1],R[i]]=[R[i],R[i+1]];
+ if(act==='del'&&R.length>1)R.splice(i,1);
+ if(act==='type'){R[i].type=b.dataset.v;R[i].script='';if(b.dataset.v==='answer'&&!R[i].answers.length)R[i].answers.push({a:'',v:0,alt:''})}
+ if(act==='addA')R[i].answers.push({a:'',v:0,alt:''});
+ if(act==='delA'&&R[i].answers.length>1)R[i].answers.splice(+b.closest('[data-a]').dataset.a,1);
+ const y=scrollY;renderMake();scrollTo(0,y);
+});
+$('addRound').onclick=()=>{game.rounds.push({prompt:'',target:100,unit:'',script:'',answers:[{a:'',v:0,alt:''}]});renderMake()};
+$('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('msg').textContent='Copied. Paste it back here any time to load this game.'}catch(e){$('code').select();$('msg').textContent='Code selected — copy it with your keyboard.'}};
+$('loadCode').onclick=()=>{try{const g=JSON.parse($('code').value);if(!Array.isArray(g.rounds))throw 0;game=g;fix();renderMake();$('msg').textContent='Game loaded.'}catch(e){$('msg').textContent="That code didn't load — check it was pasted whole."}};
+$('resetSample').onclick=()=>{game=structuredClone(SAMPLE);renderMake();$('msg').textContent='Sample restored.'};
+
+/* ---------- Scoring ---------- */
+const norm=s=>String(s).toLowerCase().replace(/[−–]/g,'-').replace(/[^a-z0-9-]/g,'').replace(/s$/,'');
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function match(r,txt){const t=norm(txt);if(!t)return null;for(const a of r.answers){const keys=[a.a,...String(a.alt||'').split(',')].map(norm).filter(Boolean);if(keys.some(k=>k===t||(k.length>4&&lev(k,t)<=1)))return a}return null}
+function grade(r,a){if(!a)return{g:r.type==='number'?'No guess':'Not on the list',p:0};const t=+r.target,off=Math.abs(a.v-t)/Math.max(Math.abs(t),1)*100;
+ const ts=[...game.tiers].sort((x,y)=>(x.w??Infinity)-(y.w??Infinity));
+ for(const x of ts)if(x.w==null||off<=x.w)return{g:x.n,p:+x.p||0};return{g:'Miss',p:0}}
+
+/* ---------- Play ---------- */
+let st={},shownFt=0;
+function countTo(el,from,to,dur,suffix='',dec=1){const t0=performance.now(),m=10**dec;const step=n=>{const k=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round((from+(to-from)*e)*m)/m)+suffix;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const SINK=800,W={H:0,box:0};
+function geo(){const sky=$('sky');W.box=sky.clientHeight;W.H=Math.max(W.box*4,1600);$('world').style.height=W.H+'px';[10000,20000,30000].forEach((f,k)=>$('m'+k).style.bottom=altY(f)+'px')}
+const altY=f=>32+(Math.max(0,f)/38000)*(W.H-W.box*.55);
+function view(f,dur,ease){const y=altY(f),c=Math.max(0,Math.min(y-W.box*.42,W.H-W.box)),tr=dur+'ms '+(ease||'cubic-bezier(.2,.8,.2,1)');
+ $('world').style.transition='transform '+tr;$('plane').style.transition='bottom '+tr;
+ $('world').style.transform=`translateY(${c}px)`;$('plane').style.bottom=(y-c)+'px';
+ const pct=Math.min(1,f/38000);$('space').style.opacity=Math.max(0,(pct-.5)*1.7);$('plane').classList.toggle('flying',f>0)}
+function setAlt(climb){const gain=st.gain||0,to=Math.max(0,st.ft+gain),sky=$('sky');st.gain=0;
+ if(climb&&gain>0){sky.classList.add('climb');setTimeout(()=>sky.classList.remove('climb'),1400)}
+ countTo($('altNum'),shownFt,Math.round(to/10)*10,1400,'',0);shownFt=to;st.ft=to;view(to,1400);return Math.round(to/10)*10}
+function startGame(){st={i:0,pts:0,log:[],ft:0,gain:0};shownFt=0;$('finalCard').hidden=true;$('qcard').hidden=false;geo();view(0,0);$('altNum').textContent='0';showRound()}
+function sink(){if(!(game.timer>0)||st.ft<=0)return;const frac=1/game.timer,drop=SINK*frac;st.ft=Math.max(0,st.ft-drop);shownFt=st.ft;$('altNum').textContent=fmt(Math.round(st.ft/10)*10);view(st.ft,1000,'linear')}
+new ResizeObserver(()=>{if(!$('playView').hidden){geo();view(st.ft||0,0)}}).observe($('sky'));
+function dots(){$('dots').innerHTML=game.rounds.map((_,k)=>`<i class="${k<st.i?'done':k===st.i?'now':''}"></i>`).join('')}
+function showRound(){const r=game.rounds[st.i],q=$('qcard'),num=r.type==='number';st.done=false;
+ q.style.animation='none';q.offsetHeight;q.style.animation='';
+ $('roundLbl').textContent=`Round ${st.i+1} of ${game.rounds.length}`;dots();
+ $('qPrompt').textContent=r.prompt||'Untitled prompt';$('qUnit').textContent=r.unit||'';
+ $('qLbl').textContent=num?'Guess the number':'Target';
+ if(num)$('qTarget').textContent='?';else countTo($('qTarget'),0,+r.target||0,700);
+ const inp=$('ans');inp.value='';inp.disabled=false;inp.placeholder=num?'Type a number':'Type your answer';inp.inputMode=num?'decimal':'text';
+ $('goBtn').disabled=false;$('autoBtn').hidden=!r.script;$('autoBtn').disabled=false;
+ $('reveal').classList.remove('on');clearInterval(st.tm);
+ const ring=$('ring');ring.hidden=!(game.timer>0);
+ if(game.timer>0){st.left=game.timer;$('ringProg').style.transition='none';$('ringProg').style.strokeDashoffset=0;$('ringProg').offsetWidth;$('ringProg').style.transition='';tick();
+  st.tm=setInterval(()=>{st.left--;tick();sink();if(st.left<=0){clearInterval(st.tm);submit()}},1000)}
+ setTimeout(()=>inp.focus(),50)}
+function tick(){$('ringNum').textContent=st.left;$('ringProg').style.strokeDashoffset=CIRC*(1-st.left/game.timer);$('ring').classList.toggle('low',st.left<=5&&st.left>0)}
+function submit(){if(st.done)return;st.done=true;clearInterval(st.tm);clearInterval(st.typ);$('ring').classList.remove('low');
+ const r=game.rounds[st.i],num=r.type==='number',typed=$('ans').value.trim(),u=r.unit?' '+r.unit:'',T=+r.target;
+ let a=null;if(num){const n=parseFloat(typed.replace(/[,\s]/g,'').replace(/[−–]/g,'-'));if(!isNaN(n))a={a:'Guess',v:n}}else a=match(r,typed);
+ const g=grade(r,a);st.pts+=g.p;st.gain=g.p/(game.rounds.length*top())*38000;st.log.push({a:num?(a?`${r.prompt.slice(0,38)}${r.prompt.length>38?'…':''} — ${fmt(a.v)}`:'No guess'):(a?a.a:(typed||'No answer')),g:g.g,p:g.p});
+ $('ans').disabled=true;$('goBtn').disabled=true;$('autoBtn').disabled=true;
+ $('rGrade').textContent=g.g;$('rPts').textContent='+'+g.p;
+ $('nextBtn').textContent=st.i<game.rounds.length-1?'Next round':'See final altitude';
+ if(num){$('rAns').textContent=a?`You guessed ${fmt(a.v)}${u}`:(typed?`“${typed}” isn't a number`:'Out of time');
+  $('rNote').textContent=a?`Off by ${fmt(Math.abs(a.v-T))}${u} (${fmt(Math.abs(a.v-T)/Math.max(Math.abs(T),1)*100)}%)`:'';
+  $('qTarget').textContent=fmt(T)}
+ else{$('rAns').textContent=a?a.a:(typed?`“${typed}”`:'Out of time');
+  const best=[...r.answers].sort((x,y)=>Math.abs(x.v-T)-Math.abs(y.v-T))[0];
+  $('rNote').textContent=best&&(!a||best.a!==a.a)?`Closest on the list: ${best.a} (${fmt(best.v)}${u})`:'That was the closest answer on the list.'}
+ const vals=[T,...(a?[a.v]:[]),...r.answers.map(x=>x.v)],lo=Math.min(...vals),hi=Math.max(...vals),pos=v=>hi===lo?50:4+((v-lo)/(hi-lo))*92;
+ $('nl').innerHTML=`<div class="track"></div><div class="mk t" style="left:${pos(T)}%"><span>${num?'Actual':'Target'} ${esc(fmt(T))}</span></div>`+(a?`<div class="mk y" id="ymk" style="left:${pos(T)}%"><span>You ${esc(fmt(a.v))}</span></div>`:'');
+ $('reveal').classList.add('on');$('rRecapT').textContent=r.recap||'';$('rRecap').hidden=!(r.recap||'').trim();
+ if(a)requestAnimationFrame(()=>requestAnimationFrame(()=>{$('ymk').style.left=pos(a.v)+'%'}));
+ if(num)countTo($('rVal'),0,T,900,u);else if(a)countTo($('rVal'),T,a.v,900,u);else $('rVal').textContent='—';
+ $('burst').innerHTML=g.p>=top()*.8?Array.from({length:18},(_,k)=>{const ang=k/18*6.283,d=90+Math.random()*70,c=['#ff7a1a','#3d8bfd','#ffd23f','#2ec4a6'][k%4];return`<i style="background:${c};--dx:${Math.cos(ang)*d}px;--dy:${Math.sin(ang)*d}px"></i>`}).join(''):'';
+ setTimeout(()=>setAlt(true),900)}
+$('ansForm').onsubmit=e=>{e.preventDefault();if(!$('ans').value.trim()&&game.rounds[st.i].script){autotype();return}submit()};
+function autotype(){const s=game.rounds[st.i].script||'';if(!s||st.done)return;let k=0;$('ans').value='';clearInterval(st.typ);st.typ=setInterval(()=>{$('ans').value=s.slice(0,++k);if(k>=s.length){clearInterval(st.typ);setTimeout(submit,500)}},90)}
+$('autoBtn').onclick=autotype;
+$('nextBtn').onclick=()=>{if(st.i<game.rounds.length-1){st.i++;showRound()}else finish()};
+function finish(){$('qcard').hidden=true;const f=$('finalCard');f.hidden=false;f.style.animation='none';f.offsetHeight;f.style.animation='';
+ const max=game.rounds.length*top(),ft=Math.round(st.ft/10)*10;
+ $('fTitle').textContent=game.title||'Your flight';countTo($('fAlt'),0,ft,1600,'',0);$('fPts').textContent=`${st.pts} of ${max} points`;
+ $('fList').innerHTML=st.log.map((l,k)=>`<li style="--d:${.3+k*.15}s"><b>${esc(l.a)}</b><span>${esc(l.g)}</span><b>+${l.p}</b></li>`).join('')}
+$('againBtn').onclick=startGame;
+
+function mode(m){const p=m==='play';$('playView').hidden=!p;$('makeView').hidden=p;$('tabPlay').setAttribute('aria-selected',p);$('tabMake').setAttribute('aria-selected',!p);if(p)startGame();else{clearInterval(st.tm);clearInterval(st.typ)}}
+$('tabMake').onclick=()=>mode('make');$('tabPlay').onclick=()=>mode('play');$('playNow').onclick=()=>mode('play');$('editBtn').onclick=()=>mode('make');
+renderMake(false);
+(async()=>{
+ saveSt('Loading game.json…');
+ let remote=null;try{const r=await fetch('game.json',{cache:'no-store'});if(r.ok)remote=await r.json()}catch(e){}
+ if(!remote||!Array.isArray(remote.rounds)){saveSt('Saved on this browser only (game.json not found).');return}
+ st.remote=JSON.stringify(remote);
+ let local=null;try{local=localStorage.getItem(KEY)}catch(e){}
+ if(local&&local!==st.remote&&localStorage.getItem(KEY+'-edited')==='1'){$('useRepo').hidden=false;saveSt('Using edits saved on this browser. To use them everywhere, Copy the code into game.json on GitHub.')}
+ else{game=remote;fix();renderMake(false);try{localStorage.removeItem(KEY+'-edited')}catch(e){}saveSt('Loaded from game.json on GitHub.')}
+})();
+$('useRepo').onclick=()=>{if(!st.remote)return;game=JSON.parse(st.remote);fix();renderMake(false);try{localStorage.setItem(KEY,st.remote);localStorage.removeItem(KEY+'-edited')}catch(e){}$('useRepo').hidden=true;saveSt('Loaded from game.json on GitHub.')};
+}
+</script>
+</body>
+</html>
