@@ -68,6 +68,19 @@
    "answers": [],
    "type": "number",
    "recap": "I drove ~6,032 miles to and from Integral throughout 2026. And most importantly, that’s about: 184 parallel parks in UCity"
+  },
+  {
+   "prompt": "",
+   "target": 100,
+   "unit": "",
+   "script": "",
+   "answers": [
+    {
+     "a": "",
+     "v": 0,
+     "alt": ""
+    }
+   ]
   }
  ],
  "tiers": [
@@ -95,6 +108,28 @@
    "n": "Cold",
    "w": null,
    "p": 10
+  }
+ ],
+ "rtiers": [
+  {
+   "n": "Common",
+   "p": 10
+  },
+  {
+   "n": "Uncommon",
+   "p": 30
+  },
+  {
+   "n": "Rare",
+   "p": 55
+  },
+  {
+   "n": "Deep cut",
+   "p": 80
+  },
+  {
+   "n": "One in a million",
+   "p": 100
   }
  ]
 }
