@@ -40,7 +40,7 @@
      "alt": "Sample Intakes"
     }
    ],
-   "type": "number"
+   "type": "answer"
   },
   {
    "prompt": "How many robot calibration steps (X,Y, and Z Axis) were performed by Jared this year? ",
