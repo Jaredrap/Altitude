@@ -40,6 +40,10 @@ label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-
 .rules{margin:0;padding:0;list-style:none;display:grid;gap:12px}.rules li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center}
 .rules .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:light-dark(#fff1e6,#3a2510);color:var(--acc)}
 .rules b{display:block;font:700 15px Inter;line-height:1.25}.rules small{display:block;font-size:14px;color:var(--mut);line-height:1.35}
+.ver{margin:0 0 12px;font:600 13px Inter;color:var(--mut);display:inline-block;background:var(--card);border-radius:999px;padding:5px 12px}
+.fmsg{margin:0;font-size:17px;line-height:1.5}
+.fhigh{list-style:none;margin:0;padding:0;display:grid;gap:8px}.final .fhigh li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.4;animation:rise .45s ease both;animation-delay:var(--d)}
+.final .fhigh li span{font-size:16px;color:var(--ink);white-space:normal;font-weight:500}.fhigh li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1200' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:1px}
 .hud{display:none}
 .qcard.revealed #qTargetRow,.qcard.revealed #ansForm{display:none}.qcard.revealed #qPrompt{font-size:clamp(18px,2vw,22px)!important;color:var(--mut)}
 @media(min-width:761px){
@@ -123,7 +127,7 @@ body.playing .qcard.revealed .meta{display:none}
 .skybox.climb .rwy{animation:roll .35s linear infinite}.skybox.climb .taxi{animation:roll2 .5s linear infinite}.skybox.climb .rlights{animation:roll3 .35s linear infinite}
 @keyframes roll{to{background-position:-66px center}}@keyframes roll2{to{background-position:-36px 0}}@keyframes roll3{to{background-position:-40px 0}}
 .geese{width:150px;left:100%;right:auto!important;animation:drift 34s linear infinite -14s}
-.vulture{width:70px;left:100%;right:auto!important;animation:drift 30s linear infinite -9s}
+.vulture{width:90px;left:100%;right:auto!important;animation:drift 30s linear infinite -9s}
 .wballoon{width:40px;left:100%;right:auto!important;animation:drift 60s linear infinite -25s}
 .traffic.t2{width:90px;animation:traffic2 34s linear infinite}@keyframes traffic2{from{transform:translateX(-160px)}to{transform:translateX(105vw)}}
 #skyline{position:absolute;left:50%!important;right:auto!important;transform:translateX(-50%);aspect-ratio:2/1;width:auto!important}
@@ -158,33 +162,32 @@ body.playing #skyline{left:max(1vw,calc(26vw - 30vh))!important;transform:none}
           <div class="aurora" data-ft="32500" data-h="5500"></div>
           <div class="starsW" data-ft="28500" data-h="12000"></div>
           <div class="fact" data-ft="37100"><span>37,100 ft · Highest bird ever recorded, a Rüppell's vulture</span></div>
-          <svg class="vulture" data-ft="36700" viewBox="0 0 80 30" aria-hidden="true"><path d="M2 16q18-14 34-2q4-4 8 0q16-12 34 2q-18-4-30 6h-16q-12-10-30-6z" fill="#3b3226"/><circle cx="40" cy="12" r="3" fill="#e8dcc8"/></svg>
+          <svg class="vulture" data-ft="36700" viewBox="0 0 120 40" aria-hidden="true"><path d="M60 18c-6-2-14-8-24-10S14 6 4 10l6 1-5 3 7 0-4 3 8-1-3 3c10-2 22-2 32 2 4 2 8 3 9 3s5-1 9-3c10-4 22-4 32-2l-3-3 8 1-4-3 7 0-5-3 6-1c-10-4-22-4-32-2S66 16 60 18z" fill="#4a3f33"/><path d="M60 16c-2 0-4 2-4 5s2 6 4 6 4-3 4-6-2-5-4-5z" fill="#3b3226"/><circle cx="60" cy="15" r="2.6" fill="#e8dcc8"/><path d="M56 26l4 8 4-8z" fill="#3b3226"/></svg>
           <div class="moon" data-ft="35800"></div>
           <div class="jet" data-ft="34200"></div>
           <div class="cloud" data-ft="33600" style="width:220px;animation-duration:60s;animation-delay:-20s;opacity:.35"></div>
           <div class="cloud" data-ft="30600" style="width:180px;animation-duration:52s;animation-delay:-8s;opacity:.4"></div>
-          <svg class="wballoon" data-ft="32200" viewBox="0 0 50 90" aria-hidden="true"><circle cx="25" cy="22" r="20" fill="#fbfcff"/><path d="M25 42v30" stroke="#c9d6e6" stroke-width="1.5"/><rect x="18" y="72" width="14" height="12" rx="2" fill="#ff7a1a"/></svg>
-          <svg class="traffic t2" data-ft="31200" viewBox="0 0 160 70" aria-hidden="true"><path d="M8 40c0-6 6-10 14-10h96c18 0 30 6 34 10-4 4-16 10-34 10H22c-8 0-14-4-14-10z" fill="#eef3fb"/><path d="M70 40L46 66h16l34-26z" fill="#9fb3cc"/><path d="M70 40L52 14h12l30 26z" fill="#8aa0bc"/><path d="M14 36L6 14h12l16 22z" fill="#5b8fc9"/></svg>
+          <svg class="wballoon" data-ft="32200" viewBox="0 0 50 100" aria-hidden="true"><path d="M25 2c-12 0-21 9-21 20 0 10 8 19 21 22 13-3 21-12 21-22C46 11 37 2 25 2z" fill="#fbfcff"/><path d="M14 8c-4 4-6 9-5 14" stroke="#dfe7f2" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M25 44v14" stroke="#c9d6e6" stroke-width="1.4"/><path d="M17 58h16l-3 8H20z" fill="#ff7a1a"/><path d="M25 66v20" stroke="#c9d6e6" stroke-width="1.2"/><rect x="20" y="86" width="10" height="8" rx="1.5" fill="#e8eef6" stroke="#9fb3cc"/></svg>
+          <svg class="traffic t2" data-ft="31200" viewBox="0 0 160 70" aria-hidden="true"><path d="M74 36L60 22h7l26 13z" fill="#c9d6e6"/><path d="M9 40L1 8h11l28 26z" fill="#8fb3e3"/><path d="M6 42c8-8 22-12 36-13h88c12 0 22 5 28 11.5-6 6.5-16 10.5-28 10.5H40C26 51 14 48 6 42z" fill="#f4f7fc"/><path d="M8 43c8 5 18 8 32 8h90c12 0 22-4 28-10.5-6 3-14 4.5-24 4.5H40c-12 0-22-1-32-2z" fill="#dbe3ee"/><g fill="#9fb3cc"><circle cx="70" cy="36" r="1.3"/><circle cx="78" cy="36" r="1.3"/><circle cx="86" cy="36" r="1.3"/><circle cx="94" cy="36" r="1.3"/><circle cx="102" cy="36" r="1.3"/><circle cx="110" cy="36" r="1.3"/><circle cx="118" cy="36" r="1.3"/></g><path d="M80 43L52 64h10l40-21z" fill="#cbd6e4"/><rect x="70" y="48.5" width="24" height="8" rx="4" fill="#b3c3d8"/></svg>
           <div class="cloud" data-ft="26200" style="width:260px;animation-duration:56s;animation-delay:-30s;opacity:.45"></div>
           <div class="jet" data-ft="27500" style="animation-duration:20s;animation-delay:-6s;width:30%"></div>
           <div class="fact" data-ft="35000"><span>35,000 ft · Where most airliners cruise</span></div>
           <div class="fact" data-ft="29032"><span>29,032 ft · Summit of Mt. Everest</span></div>
           <div class="cloud" data-ft="24500" style="width:240px;animation-duration:46s;animation-delay:-10s;opacity:0.55"></div>
           <div class="cloud" data-ft="23200" style="width:160px;animation-duration:38s;animation-delay:-24s;opacity:0.5"></div>
-          <svg class="traffic" data-ft="21500" viewBox="0 0 160 70" aria-hidden="true"><g transform="translate(160 0) scale(-1 1)"><path d="M8 40c0-6 6-10 14-10h96c18 0 30 6 34 10-4 4-16 10-34 10H22c-8 0-14-4-14-10z" fill="#eef3fb"/><path d="M70 40L46 66h16l34-26z" fill="#9fb3cc"/><path d="M70 40L52 14h12l30 26z" fill="#8aa0bc"/><path d="M14 36L6 14h12l16 22z" fill="#5b8fc9"/></g></svg>
+          <svg class="traffic" data-ft="21500" viewBox="0 0 160 70" aria-hidden="true"><g transform="translate(160 0) scale(-1 1)"><path d="M74 36L60 22h7l26 13z" fill="#c9d6e6"/><path d="M9 40L1 8h11l28 26z" fill="#8fb3e3"/><path d="M6 42c8-8 22-12 36-13h88c12 0 22 5 28 11.5-6 6.5-16 10.5-28 10.5H40C26 51 14 48 6 42z" fill="#f4f7fc"/><path d="M8 43c8 5 18 8 32 8h90c12 0 22-4 28-10.5-6 3-14 4.5-24 4.5H40c-12 0-22-1-32-2z" fill="#dbe3ee"/><g fill="#9fb3cc"><circle cx="70" cy="36" r="1.3"/><circle cx="78" cy="36" r="1.3"/><circle cx="86" cy="36" r="1.3"/><circle cx="94" cy="36" r="1.3"/><circle cx="102" cy="36" r="1.3"/><circle cx="110" cy="36" r="1.3"/><circle cx="118" cy="36" r="1.3"/></g><path d="M80 43L52 64h10l40-21z" fill="#cbd6e4"/><rect x="70" y="48.5" width="24" height="8" rx="4" fill="#b3c3d8"/></g></svg>
           <svg class="geese" data-ft="23600" viewBox="0 0 160 60" aria-hidden="true"><g fill="none" stroke="#1f3f7a" stroke-width="2.4" stroke-linecap="round"><path d="M80 10q5-5 10 0q5-5 10 0"/><path d="M62 20q5-5 10 0q5-5 10 0"/><path d="M98 20q5-5 10 0q5-5 10 0"/><path d="M44 30q5-5 10 0q5-5 10 0"/><path d="M116 30q5-5 10 0q5-5 10 0"/><path d="M26 40q5-5 10 0q5-5 10 0"/><path d="M134 40q4-4 8 0q4-4 8 0"/></g></svg>
           <div class="fact" data-ft="24000"><span>~24,000 ft · Bar-headed geese fly over the Himalayas</span></div>
           <div class="fact" data-ft="20310"><span>20,310 ft · Denali, the tallest peak in North America</span></div>
           <div class="cloud" data-ft="18200" style="width:200px;animation-duration:40s;animation-delay:-4s;opacity:0.75"></div>
           <div class="cloud" data-ft="16500" style="width:130px;animation-duration:30s;animation-delay:-18s;opacity:0.7"></div>
           <div class="fact" data-ft="13000"><span>13,000 ft · Where skydivers jump</span></div>
-          <svg class="diver" data-ft="11800" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#1f3f7a" stroke-width="4" stroke-linecap="round"><circle cx="30" cy="14" r="6" fill="#ff7a1a" stroke="none"/><path d="M30 20v18M30 26l-16-8M30 26l16-8M30 38l-12 14M30 38l12 14"/></g></svg>
           <div class="cloud" data-ft="10800" style="width:180px;animation-duration:34s;animation-delay:-8s;opacity:0.9"></div>
           <div class="fact" data-ft="10000"><span>10,000 ft</span></div>
           <svg class="layer" data-ft="7300" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V64c40-30 90-30 120 0 20-38 80-46 110-8 26-30 76-30 100 4 34-40 100-40 130-2 22-26 64-28 88 2 30-36 96-38 124-2 24-28 70-26 92 4 32-38 92-40 120-4 22-24 60-22 82 6 26-30 74-30 96-2 30-26 72-20 88 10 16-10 38-10 50 2v78z" fill="#fff"/><path d="M0 140V100c200 18 400 22 600 10s400-14 600 6v24z" fill="#e9f1fb"/></svg>
           <div class="layerfade" data-ft="6000" data-h="1300"></div>
           <div class="cloud" data-ft="8600" style="width:150px;animation-duration:32s;animation-delay:-12s;opacity:0.85"></div>
-          <svg class="blimp" data-ft="5200" viewBox="0 0 200 80" aria-hidden="true"><ellipse cx="96" cy="34" rx="86" ry="28" fill="#2f6fd6"/><path d="M14 30c6-14 40-24 82-24" stroke="#6aa3f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M176 18l20-14v60l-20-14z" fill="#1f4fa3"/><rect x="80" y="60" width="34" height="12" rx="4" fill="#1f3f7a"/><text x="96" y="44" text-anchor="middle" font-family="Rubik,Inter,Arial,sans-serif" font-weight="800" font-size="28" fill="#fff" letter-spacing="3">MPA</text></svg>
+          <svg class="blimp" data-ft="5200" viewBox="0 0 200 80" aria-hidden="true"><ellipse cx="96" cy="34" rx="86" ry="28" fill="#2f6fd6"/><path d="M14 30c6-14 40-24 82-24" stroke="#6aa3f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M168 16l18-12h8l-12 18z" fill="#1f4fa3"/><path d="M168 52l18 12h8l-12-18z" fill="#1f4fa3"/><path d="M174 34l20-4v8z" fill="#1f4fa3"/><rect x="80" y="60" width="34" height="12" rx="4" fill="#1f3f7a"/><text x="96" y="44" text-anchor="middle" font-family="Rubik,Inter,Arial,sans-serif" font-weight="800" font-size="28" fill="#fff" letter-spacing="3">MPA</text></svg>
           <div class="cloud" data-ft="4500" style="width:170px;animation-duration:36s;animation-delay:-20s;opacity:0.9"></div>
           <div class="fact" data-ft="3213"><span>3,213 ft · Mt. Davis, highest point in Pennsylvania</span></div>
           <svg class="balloon" data-ft="2600" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 2C14 2 4 14 4 28c0 16 14 30 22 40h8c8-10 22-24 22-40C56 14 46 2 30 2z" fill="#ff7a1a"/><path d="M30 2c-7 0-11 12-11 26 0 16 5 30 7 40h8c2-10 7-24 7-40 0-14-4-26-11-26z" fill="#ffd23f"/><path d="M26 68l-2 10M34 68l2 10" stroke="#5a6478" stroke-width="2"/><rect x="22" y="78" width="16" height="10" rx="2" fill="#8a5a2b"/></svg>
@@ -324,7 +327,9 @@ body.playing #skyline{left:max(1vw,calc(26vw - 30vh))!important;transform:none}
         <h2 id="fTitle" style="font-size:clamp(32px,5vw,48px)"></h2>
         <div class="target"><b id="fAlt">0</b><span>feet</span></div>
         <p id="fPts" style="margin:0;font-weight:600"></p>
-        <ol id="fList"></ol>
+        <p id="fMsg" class="fmsg" hidden></p>
+        <ul id="fHigh" class="fhigh" hidden></ul>
+        <div id="fRes" hidden><span class="lbl" style="margin:6px 0">Round results</span><ol id="fList"></ol></div>
         <div class="row"><button class="pri" id="againBtn" type="button">Fly again</button><button id="editBtn" type="button">Edit game</button></div>
       </div>
     </div>
@@ -363,6 +368,7 @@ textarea{min-height:90px;font:12px/1.4 ui-monospace,monospace}
 @media(max-width:600px){.ahead.rar,.ans.rar{grid-template-columns:minmax(0,1fr) 110px 40px}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>div:first-child{grid-column:1/-1}.ahead,.ans{grid-template-columns:minmax(0,1fr) 88px 40px}.alts{display:none}}
 </style>
   <section id="makeView">
+    <p class="ver">GitHub version · v1.14 · updated Dec 10, 2026</p>
     <div class="make">
       <div style="display:flex;flex-direction:column;gap:16px">
         <div class="panel">
@@ -376,6 +382,15 @@ textarea{min-height:90px;font:12px/1.4 ui-monospace,monospace}
         </div>
         <div id="rounds" style="display:flex;flex-direction:column;gap:16px"></div>
         <button id="addRound" class="add" type="button">+ Add round</button>
+        <div class="panel" id="finalPanel">
+          <div class="rhead"><h3>Final screen</h3></div>
+          <p class="note">This shows after the last round, under your final altitude. Use it for the highlights you want to end on.</p>
+          <div><label for="fHead">Heading</label><input id="fHead" placeholder="Defaults to your game title"></div>
+          <div class="rcx"><label for="fNote">Message</label><textarea id="fNote" placeholder="A line or two to close on"></textarea></div>
+          <div class="rcx"><label for="fItems">Highlights — one per line</label><textarea id="fItems" style="min-height:140px" placeholder="Rebuilt sample intake&#10;Mapped every freezer box&#10;Kicked off the LIMS pilot"></textarea></div>
+          <label style="display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);font-weight:500"><input type="checkbox" id="fShow" style="width:20px;min-height:20px;height:20px"> Also show round-by-round results</label>
+        </div>
+        
       </div>
       <aside class="panel side" style="position:sticky;top:16px">
         <button class="pri" id="playNow" type="button" style="min-height:56px;font-size:18px">Play it now</button>
@@ -427,7 +442,7 @@ const CIRC=169.6;
 let game;
 try{game=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!game||!Array.isArray(game.rounds))game=structuredClone(SAMPLE);
-function fix(){if(!Array.isArray(game.tiers)||!game.tiers.length)game.tiers=structuredClone(DEF_TIERS);if(!Array.isArray(game.rtiers)||!game.rtiers.length)game.rtiers=structuredClone(DEF_RTIERS);game.rounds.forEach(r=>{r.type=r.type||'answer';r.answers=r.answers||[]})}
+function fix(){if(!game.final||typeof game.final!=='object')game.final={title:'',note:'',items:[],show:true};if(!Array.isArray(game.tiers)||!game.tiers.length)game.tiers=structuredClone(DEF_TIERS);if(!Array.isArray(game.rtiers)||!game.rtiers.length)game.rtiers=structuredClone(DEF_RTIERS);game.rounds.forEach(r=>{r.type=r.type||'answer';r.answers=r.answers||[]})}
 fix();
 const top=()=>Math.max(...game.tiers.map(t=>+t.p||0),...(game.rtiers||[]).map(t=>+t.p||0),1);
 function renderTiers(){$('tiers').innerHTML='<span class="h">Name</span><span class="h">Within %</span><span class="h">Points</span>'+game.tiers.map((t,k)=>`
@@ -503,7 +518,7 @@ function renderMake(persist=true){
    <input class="alts" aria-label="Other spellings for answer ${j+1}" data-af="alt" value="${esc(a.alt)}" placeholder="comma separated">
    ${del(j)}</div>`).join('')}
   <button type="button" class="add" data-act="addA">+ Add answer</button></div>`}`).join('');
- renderTiers();renderRTiers();save(persist);
+ renderTiers();renderRTiers();$('fHead').value=game.final.title||'';$('fNote').value=game.final.note||'';$('fItems').value=(game.final.items||[]).join('\n');$('fShow').checked=game.final.show!==false;save(persist);
 }
 $('gTitle').oninput=e=>{game.title=e.target.value;save()};
 $('gTimer').onchange=e=>{game.timer=+e.target.value;save()};
@@ -528,6 +543,7 @@ $('rounds').addEventListener('click',e=>{
  if(act==='delA'&&R[i].answers.length>1)R[i].answers.splice(+b.closest('[data-a]').dataset.a,1);
  const y=scrollY;renderMake();scrollTo(0,y);
 });
+$('fHead').oninput=e=>{game.final.title=e.target.value;save()};$('fNote').oninput=e=>{game.final.note=e.target.value;save()};$('fItems').oninput=e=>{game.final.items=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);save()};$('fShow').onchange=e=>{game.final.show=e.target.checked;save()};
 $('addRound').onclick=()=>{game.rounds.push({prompt:'',target:100,unit:'',script:'',answers:[{a:'',v:0,alt:''}]});renderMake()};
 $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('msg').textContent='Copied. Paste it back here any time to load this game.'}catch(e){$('code').select();$('msg').textContent='Code selected — copy it with your keyboard.'}};
 $('loadCode').onclick=()=>{let j;try{j=JSON.parse($('code').value)}catch(e){$('msg').textContent="That code didn't load — check it was pasted whole.";return}importJSON(j)};
@@ -659,6 +675,7 @@ $('nextBtn').onclick=()=>{if(st.i<game.rounds.length-1){st.i++;showRound()}else 
 function finish(){$('qcard').hidden=true;st.i=game.rounds.length;dots();const f=$('finalCard');f.hidden=false;f.style.animation='none';f.offsetHeight;f.style.animation='';
  const max=game.rounds.length*top(),ft=Math.round(st.ft/10)*10;
  $('fTitle').textContent=game.title||'Your flight';countTo($('fAlt'),0,ft,1600,'',0);$('fPts').textContent=`${st.pts} of ${max} points`;
+ const F=game.final||{};if(F.title)$('fTitle').textContent=F.title;$('fMsg').textContent=F.note||'';$('fMsg').hidden=!(F.note||'').trim();const H=(F.items||[]).filter(Boolean);$('fHigh').innerHTML=H.map((x,k)=>`<li style="--d:${.4+k*.12}s"><span>${esc(x)}</span></li>`).join('');$('fHigh').hidden=!H.length;$('fRes').hidden=F.show===false;
  $('fList').innerHTML=st.log.map((l,k)=>`<li style="--d:${.3+k*.15}s"><b>${esc(l.a)}</b><span>${esc(l.g)}</span><b>+${l.p}</b></li>`).join('')}
 document.querySelectorAll('.wx').forEach(z=>{const snow=z.classList.contains('snow'),n=snow?150:70;z.innerHTML=Array.from({length:n},()=>{const d=snow?(6+Math.random()*6):(0.9+Math.random()*0.7),sz=snow?(3+Math.random()*5):0;return`<i style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${d.toFixed(2)}s${snow?','+(2+Math.random()*2).toFixed(2)+'s':''};animation-delay:-${(Math.random()*d).toFixed(2)}s${snow?`;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px`:''}"></i>`}).join('')});
 $('againBtn').onclick=intro;$('hudExit').onclick=()=>mode('make');new MutationObserver(()=>{$('hudAlt').textContent=$('altNum').textContent}).observe($('altNum'),{childList:true,characterData:true,subtree:true});$('startBtn').onclick=startGame;
