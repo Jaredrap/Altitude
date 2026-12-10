@@ -1,0 +1,134 @@
+{
+ "title": "Jared's 2026 Flight",
+ "timer": 25,
+ "rounds": [
+  {
+   "prompt": "Name something the lab handled about this many of in 2026",
+   "target": 1000,
+   "unit": "items",
+   "script": "Sample intakes",
+   "recap": "Every one of those now lands on the new Sample Intake board instead of a spreadsheet.",
+   "answers": [
+    {
+     "a": "Sample intakes",
+     "v": 940,
+     "alt": "intakes, samples received"
+    },
+    {
+     "a": "Reagent orders",
+     "v": 610,
+     "alt": "orders, purchase orders"
+    },
+    {
+     "a": "Freezer box positions mapped",
+     "v": 1300,
+     "alt": "box positions, freezer positions"
+    },
+    {
+     "a": "Labels printed",
+     "v": 2400,
+     "alt": "labels, barcodes"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a monday.com build, by number of automations in it",
+   "target": 12,
+   "unit": "automations",
+   "script": "Stock Inventory board",
+   "recap": "Stock Inventory now logs burn rate on its own, so reorders happen before we run out.",
+   "answers": [
+    {
+     "a": "Stock Inventory board",
+     "v": 14,
+     "alt": "stock inventory, inventory"
+    },
+    {
+     "a": "Sample Intakes v2",
+     "v": 9,
+     "alt": "sample intake, intakes v2"
+    },
+    {
+     "a": "Sample Locations board",
+     "v": 6,
+     "alt": "sample locations, locations"
+    },
+    {
+     "a": "Order requests",
+     "v": 4,
+     "alt": "orders board"
+    }
+   ]
+  },
+  {
+   "prompt": "Name a place samples live, by temperature",
+   "target": -80,
+   "unit": "°C",
+   "script": "-80 freezer",
+   "recap": "Every freezer box position is now mapped, so intakes get a storage spot automatically.",
+   "answers": [
+    {
+     "a": "-80 freezer",
+     "v": -80,
+     "alt": "minus 80, negative 80, -80"
+    },
+    {
+     "a": "-30 freezer",
+     "v": -30,
+     "alt": "minus 30, -30"
+    },
+    {
+     "a": "4 degree fridge",
+     "v": 4,
+     "alt": "fridge, cold room"
+    },
+    {
+     "a": "Liquid nitrogen",
+     "v": -196,
+     "alt": "ln2, dewar"
+    },
+    {
+     "a": "Jared's desk",
+     "v": 21,
+     "alt": "desk, bench"
+    }
+   ]
+  },
+  {
+   "type": "number",
+   "prompt": "How many hours did the new intake workflow save the lab this year?",
+   "target": 120,
+   "unit": "hours",
+   "script": "100",
+   "recap": "Next up for 2027: a LIMS pilot with DataMatrix labels.",
+   "answers": []
+  }
+ ],
+ "tiers": [
+  {
+   "n": "Bullseye!",
+   "w": 1,
+   "p": 100
+  },
+  {
+   "n": "Super close",
+   "w": 5,
+   "p": 80
+  },
+  {
+   "n": "Close",
+   "w": 15,
+   "p": 60
+  },
+  {
+   "n": "Warm",
+   "w": 35,
+   "p": 35
+  },
+  {
+   "n": "Cold",
+   "w": null,
+   "p": 10
+  }
+ ]
+}
