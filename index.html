@@ -27,6 +27,27 @@ label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-
 .sr{position:absolute;left:-9999px}
 [hidden]{display:none!important}
 .wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px)}
+
+/* full-screen flight mode (desktop) */
+.hud{display:none}
+.qcard.revealed #qTargetRow,.qcard.revealed #ansForm{display:none}.qcard.revealed #qPrompt{font-size:clamp(18px,2vw,22px)!important;color:var(--mut)}
+@media(min-width:761px){
+body.playing{overflow:hidden}
+body.playing header.top{display:none}
+body.playing #playView .play{position:fixed;inset:0;height:auto;display:block;z-index:10}
+body.playing .play>.skybox{position:absolute;inset:0;border-radius:0;height:auto}
+body.playing .alt{display:none}
+body.playing .dots{display:none}
+body.playing #skyline{left:0!important;right:auto!important;width:56vw!important}
+body.playing .pl{left:26%}
+body.playing .hud{display:flex;position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:6;align-items:center;gap:14px;background:rgba(11,27,51,.84);color:#fff;border-radius:999px;padding:6px 6px 6px 20px;width:min(780px,calc(100% - 32px));box-shadow:0 8px 24px rgba(11,27,51,.2)}
+.hud .segs{display:flex;gap:5px;flex:1}.hud .segs i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.22);transition:background .4s}.hud .segs i.done{background:#fff}.hud .segs i.now{background:var(--acc)}
+.hud .hr{font:700 15px Inter;opacity:.85;white-space:nowrap}.hud .alt2{font:800 20px Rubik;white-space:nowrap;font-variant-numeric:tabular-nums}.hud .alt2 small{font:600 13px Inter;opacity:.75;margin-left:3px}
+.hud button{min-height:40px;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;font-size:14px;padding:0 16px}
+body.playing .play>.qcard{position:absolute;z-index:5;right:max(4vw,20px);top:76px;bottom:20px;margin:auto 0;height:fit-content;width:min(540px,44vw);max-height:calc(100dvh - 96px);overflow-y:auto;background:light-dark(rgba(255,255,255,.95),rgba(19,36,74,.95));box-shadow:0 24px 60px rgba(11,27,51,.28)}
+body.playing .reveal{background:light-dark(#f1f6ff,#0e1d3e)}
+body.playing .qcard.revealed .meta{display:none}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -56,9 +77,9 @@ label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-
 .space{position:absolute;inset:0;background:linear-gradient(#1b2f78,#2f56b8 50%,transparent);opacity:0;transition:opacity 1.4s;z-index:1}
 .world{position:absolute;left:0;right:0;bottom:0;transition:transform 1.4s cubic-bezier(.2,.8,.2,1);z-index:0}
 .world>*{position:absolute;left:0;right:0}
-.cloud{left:100%;right:auto;height:30px;border-radius:999px;background:#fff;opacity:.9;animation:drift linear infinite}
+.cloud{left:100%;right:auto;aspect-ratio:4.4/1;height:auto;border-radius:999px;background:#fff;opacity:.9;animation:drift linear infinite}
 .cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
-.cloud::before{width:44%;height:180%;left:16%;bottom:20%}.cloud::after{width:30%;height:140%;left:52%;bottom:25%}
+.cloud::before{width:40%;aspect-ratio:1;left:14%;bottom:28%}.cloud::after{width:28%;aspect-ratio:1;left:48%;bottom:30%}
 @keyframes drift{to{left:-40%}}
 .gnd{bottom:0;height:70px;background:#5cb874}
 .rwy{position:absolute;left:0;right:0;bottom:22px;height:14px;background:#33384a;border-radius:3px;background-image:repeating-linear-gradient(90deg,transparent 0 18px,#f2f2f2 18px 36px);background-size:100% 3px;background-repeat:no-repeat;background-position:center}
@@ -94,19 +115,19 @@ label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-
           <div class="cloud" style="width:200px;bottom:51%;animation-duration:40s;animation-delay:-25s"></div>
           <div class="cloud" style="width:90px;bottom:47%;animation-duration:22s;animation-delay:-9s;opacity:.7"></div>
           <div class="cloud" style="width:140px;bottom:42%;animation-duration:30s;animation-delay:-14s;opacity:.85"></div>
-          <div style="bottom:calc(31% - 70px);height:72px;background:linear-gradient(to top,transparent,#ffffff)"></div>
           <svg style="bottom:31%;height:230px;width:100%" viewBox="0 0 400 130" preserveAspectRatio="none">
             <path d="M0 130V78l40-38 30 26 45-50 40 42 35-30 45 46 40-38 50 48 35-24 40 32v54z" style="fill:#8aa6cc"/>
             <path d="M115 16l-14 16 8-2 6 6 6-6 9 3z M275 42l-12 12 7-1 5 4 5-4 7 1z" style="fill:#f4f8ff"/>
             <path d="M0 130V96l55-30 40 22 50-36 45 34 40-22 55 30 45-26 70 40v22z" style="fill:#5f9478"/>
             <path d="M0 130v-26q20-12 40 0q18-14 38 0q22-12 42 0q20-14 40 0q22-12 44 0q18-14 40 0q22-12 42 0q20-14 40 0q20-12 40 0q20-14 40 0q20-12 40 0v26z" style="fill:#ffffff"/>
           </svg>
+          <div style="bottom:calc(31% - 70px);height:78px;background:linear-gradient(to top,rgba(255,255,255,0),#fff 80%)"></div>
           <span class="tag" style="bottom:calc(31% + 170px);left:10%;right:auto">Over the Poconos</span>
           <div class="cloud" style="width:110px;bottom:20%;animation-duration:24s;animation-delay:-4s"></div>
           <div class="cloud" style="width:80px;bottom:15%;animation-duration:18s;animation-delay:-11s;opacity:.75"></div>
           <svg class="birds" style="bottom:10%;height:30px;width:100%" viewBox="0 0 400 30"><g fill="none" stroke="#24344f" stroke-width="2" stroke-linecap="round"><path d="M180 14q6-6 12 0q6-6 12 0"/><path d="M206 6q4-4 8 0q4-4 8 0"/><path d="M168 22q4-4 8 0q4-4 8 0"/></g></svg>
           <div id="river" style="bottom:68px;height:16px;background:#3b7fc0"></div>
-          <svg style="bottom:68px;height:200px;width:100%" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet">
+          <svg id="skyline" style="bottom:68px;height:200px;width:100%" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet">
             <g fill="#8fb0d9">
               <rect x="0" y="160" width="12" height="26"/><rect x="62" y="150" width="20" height="36"/><rect x="288" y="150" width="22" height="36"/><rect x="226" y="140" width="6" height="46"/>
             </g>
@@ -118,12 +139,12 @@ label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-
               <rect x="150" y="80" width="22" height="106"/><path d="M150 80l11-13 11 13z"/>
               <rect x="176" y="80" width="24" height="106"/><rect x="179" y="74" width="18" height="7"/><rect x="182" y="68" width="12" height="7"/><path d="M182 68.5L188 50l6 18.5z"/><rect x="187.4" y="36" width="1.2" height="16"/>
               <rect x="204" y="90" width="20" height="96"/><rect x="207" y="85" width="14" height="6"/><rect x="210" y="80" width="8" height="6"/><path d="M210 80.5L214 66l4 14.5z"/><rect x="213.5" y="57" width="1" height="11"/>
-              <rect x="234" y="160" width="50" height="26"/><rect x="251" y="122" width="14" height="38"/><rect x="249" y="118" width="18" height="6"/><path d="M251 118q7-16 14 0z"/><rect x="257.2" y="99" width="1.6" height="7"/><circle cx="258" cy="98" r="2"/>
+              <rect x="234" y="160" width="50" height="26"/><rect x="251" y="122" width="14" height="38"/><rect x="249" y="118" width="18" height="6"/><path d="M251 118q7-16 14 0z"/><rect x="257" y="100" width="2" height="12"/><circle cx="258" cy="99.5" r="2.2"/>
             </g>
             <g fill="#5d84bb"><rect x="14" y="80" width="4" height="106"/><path d="M86 186V30h5v156z"/><path d="M120 186l2-136 4-4v140z"/><rect x="150" y="80" width="5" height="106"/><rect x="176" y="80" width="5" height="106"/><rect x="204" y="90" width="4" height="96"/><rect x="234" y="160" width="6" height="26"/></g>
             <g fill="#fff3b8"><circle cx="258" cy="132" r="3"/></g>
             <rect x="0" y="184" width="400" height="16" fill="#3b7fc0"/>
-            <g stroke="#2f6fd6" fill="none" stroke-linecap="round"><path d="M314 172h86" stroke-width="3"/><path d="M340 186v-56M384 186v-56" stroke-width="4"/><path d="M314 166L340 130Q362 172 384 130L400 150" stroke-width="2"/><path d="M350 146v26M362 151v21M374 146v26" stroke-width="1"/></g>
+            <g fill="#2f6fd6"><rect x="311" y="168" width="7" height="18"/><rect x="390" y="168" width="7" height="18"/></g><g stroke="#2f6fd6" fill="none" stroke-linecap="round"><path d="M314 172h80" stroke-width="3"/><path d="M336 186v-56M368 186v-56" stroke-width="4"/><path d="M315 169L336 131Q352 166 368 131L393 169" stroke-width="2"/><path d="M344 148v24M352 152v20M360 148v24M325 152v20M380 152v20" stroke-width="1"/></g>
           </svg>
           <span class="tag" style="bottom:44px;left:auto;right:8%">PHL</span>
           <div class="gnd"><div class="rwy"></div></div>
@@ -137,8 +158,10 @@ label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-
             <path d="M14 36L6 14h12l16 22z" fill="var(--acc)"/>
             <g class="gear"><rect x="38" y="48" width="3" height="6" fill="#5a6478"/><rect x="113" y="48" width="3" height="6" fill="#5a6478"/><circle cx="39.5" cy="56" r="3.5" fill="#262b38"/><circle cx="114.5" cy="56" r="3.5" fill="#262b38"/></g>
             <g fill="#3d8bfd"><circle cx="80" cy="37" r="3"/><circle cx="90" cy="37" r="3"/><circle cx="100" cy="37" r="3"/><circle cx="110" cy="37" r="3"/><path d="M132 33h10l6 5h-16z"/></g>
+            <text x="19" y="44.5" font-family="Rubik,Inter,Arial,sans-serif" font-weight="800" font-size="10.5" letter-spacing=".5" fill="#1f3f7a">INTG</text>
           </svg></div></div>
         <div class="alt"><b id="altNum">0</b><span>feet</span></div>
+        <div class="hud" id="hud"><span class="hr" id="hudRound">Ready</span><div class="segs" id="segs"></div><span class="alt2"><span id="hudAlt">0</span><small>ft</small></span><button id="hudExit" type="button">Edit game</button></div>
       </div>
 
 <style>
@@ -271,8 +294,8 @@ textarea{min-height:90px;font:12px/1.4 ui-monospace,monospace}
           <div class="tiers" id="tiers"></div>
           <p class="note" style="margin-top:6px">Wrong or blank answers score 0. More points = higher climb.</p>
           <h3 style="font-size:16px;margin:14px 0 6px">Rarest-answer rounds</h3><div class="tiers r2" id="rtiers"></div></div>
-        <div><label for="code">Game code — paste into game.json on GitHub to update both computers</label><textarea id="code" spellcheck="false"></textarea></div>
-        <div class="row" style="gap:6px"><button id="copyCode" type="button">Copy</button><button id="loadCode" type="button">Load</button><button id="resetSample" class="ghost" type="button">Reset sample</button></div>
+        <div><label for="code">Game code — copy to save, paste to load. Krillion games load too.</label><textarea id="code" spellcheck="false"></textarea></div>
+        <div class="row" style="gap:6px"><button id="copyCode" type="button">Copy</button><button id="loadCode" type="button">Load</button><button id="impBtn" type="button">Import .json file</button><input id="impFile" type="file" accept=".json,application/json,text/plain" hidden><button id="resetSample" class="ghost" type="button">Reset sample</button></div>
         <p class="note" id="msg" aria-live="polite"></p>
         <details id="syncBox" style="border-top:2px solid var(--line);padding-top:12px">
           <summary style="font-weight:700;cursor:pointer;min-height:32px">Sync edits to GitHub</summary>
@@ -417,7 +440,39 @@ $('rounds').addEventListener('click',e=>{
 });
 $('addRound').onclick=()=>{game.rounds.push({prompt:'',target:100,unit:'',script:'',answers:[{a:'',v:0,alt:''}]});renderMake()};
 $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('msg').textContent='Copied. Paste it back here any time to load this game.'}catch(e){$('code').select();$('msg').textContent='Code selected — copy it with your keyboard.'}};
-$('loadCode').onclick=()=>{try{const g=JSON.parse($('code').value);if(!Array.isArray(g.rounds))throw 0;game=g;fix();renderMake();$('msg').textContent='Game loaded.'}catch(e){$('msg').textContent="That code didn't load — check it was pasted whole."}};
+$('loadCode').onclick=()=>{let j;try{j=JSON.parse($('code').value)}catch(e){$('msg').textContent="That code didn't load — check it was pasted whole.";return}importJSON(j)};
+$('impBtn').onclick=()=>$('impFile').click();
+$('impFile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+ let j;try{j=JSON.parse(await file.text())}catch(err){$('msg').textContent=`${file.name} isn't a JSON file I can read.`;return}importJSON(j,file.name)};
+function importJSON(j,name){
+ if(j&&Array.isArray(j.rounds)&&j.rounds.some(r=>r&&('type' in r||'target' in r))){game=j;fix();renderMake();$('msg').textContent=`Loaded ${name||'the game'} (${game.rounds.length} rounds).`;return}
+ const got=readQuiz(j);
+ if(!got.length){$('msg').textContent=`Couldn't find any questions with answers in ${name||'that code'}. Send the file to Claude and it can adapt the importer.`;return}
+ got.forEach(q=>game.rounds.push({type:'rarity',prompt:q.prompt,target:0,unit:'',script:'',recap:'',answers:q.answers.length?q.answers:[{a:'',v:0,t:0,alt:''}]}));
+ renderMake();const n=got.reduce((s,q)=>s+q.answers.length,0);
+ $('msg').textContent=`Added ${got.length} rarity round${got.length===1?'':'s'} with ${n} answers. Check the rarities, then delete any rounds you don't need.`;
+ setTimeout(()=>document.querySelector(`[data-r="${game.rounds.length-got.length}"]`)?.scrollIntoView({behavior:'smooth',block:'start'}),100)}
+function readQuiz(root){
+ const PK=['prompt','question','q','title','text','name','category','label'],AK=['answers','items','list','options','entries','words','responses'],
+  NK=['text','answer','name','a','word','value','label','title','display'],TK=['tier','rarity','level','t','rank','points','score','group'],SK=['spellings','alts','alt','aliases','alternates','variants','otherSpellings','alternatives','synonyms','accept'];
+ const qs=[],seen=new Set(),nums=[];
+ const pick=(o,ks,type)=>{for(const k of ks){const v=o[k];if(type==='s'&&typeof v==='string'&&v.trim())return v.trim();if(type==='a'&&Array.isArray(v)&&v.length)return v;if(type==='t'&&(typeof v==='string'||typeof v==='number'))return v}return null};
+ const toAns=x=>{if(typeof x==='string'){const p=parsePaste(x);return p[0]?{...p[0],raw:null}:null}
+  if(!x||typeof x!=='object')return null;const a=pick(x,NK,'s');if(!a)return null;const tv=pick(x,TK,'t');if(typeof tv==='number')nums.push(tv);
+  let alt=pick(x,SK,'a')||pick(x,SK,'s')||'';if(Array.isArray(alt))alt=alt.filter(v=>typeof v==='string').join(', ');
+  return{a,v:0,t:0,alt,raw:tv}};
+ (function walk(o){if(!o||typeof o!=='object'||seen.has(o))return;seen.add(o);if(Array.isArray(o)){o.forEach(walk);return}
+  const arr=pick(o,AK,'a'),p=pick(o,PK,'s');
+  if(arr&&p&&arr.some(x=>typeof x==='string'||(x&&typeof x==='object'&&pick(x,NK,'s')))){qs.push({prompt:p,answers:arr.map(toAns).filter(Boolean)});return}
+  Object.values(o).forEach(walk)})(root);
+ const lo=nums.length?Math.min(...nums):0,hi=nums.length?Math.max(...nums):0,big=hi>6;
+ const KR=[0,0,1,2,3,4];
+ qs.forEach(q=>q.answers.forEach(x=>{const r=x.raw;delete x.raw;if(r==null)return;
+  if(typeof r==='string'){const tn=r.toLowerCase().replace(/[^a-z]/g,'');const byName=game.rtiers.findIndex(z=>z.n.toLowerCase().replace(/[^a-z]/g,'')===tn);const idx=byName>=0?byName:TIER_ALIAS[tn];if(idx!=null){x.t=Math.min(idx,game.rtiers.length-1);return}const n=parseFloat(r);if(isNaN(n))return;x.t=numTier(n);return}
+  x.t=numTier(r)}));
+ function numTier(n){if(big){const k=Math.round((n-lo)/Math.max(hi-lo,1)*(game.rtiers.length-1));return Math.max(0,Math.min(k,game.rtiers.length-1))}
+  const i=Math.round(n-(lo>=1?1:0));return Math.min(KR[Math.max(0,Math.min(i,5))],game.rtiers.length-1)}
+ return qs}
 $('resetSample').onclick=()=>{game=structuredClone(SAMPLE);fix();renderMake();$('msg').textContent='Sample restored.'};
 
 /* ---------- Scoring ---------- */
@@ -442,12 +497,12 @@ function setAlt(climb){$('plane').classList.remove('sinking');const gain=st.gain
  if(climb&&gain>0){sky.classList.add('climb');setTimeout(()=>sky.classList.remove('climb'),1400)}
  countTo($('altNum'),shownFt,Math.round(to/10)*10,1400,'',0);shownFt=to;st.ft=to;view(to,1400);return Math.round(to/10)*10}
 function intro(){clearInterval(st.tm);st={i:0,pts:0,log:[],ft:0,gain:0};shownFt=0;$('finalCard').hidden=true;$('qcard').hidden=true;$('introCard').hidden=false;geo();view(0,0);$('altNum').textContent='0';
- $('iTitle').textContent=game.title||'Your flight';const n=game.rounds.length;$('iMeta').textContent=`${n} round${n===1?'':'s'}`+(game.timer>0?` · ${game.timer} seconds each`:' · no timer');setTimeout(()=>$('startBtn').focus(),50)}
+ $('iTitle').textContent=game.title||'Your flight';const n=game.rounds.length;$('iMeta').textContent=`${n} round${n===1?'':'s'}`+(game.timer>0?` · ${game.timer} seconds each`:' · no timer');dots();setTimeout(()=>$('startBtn').focus(),50)}
 function startGame(){st={i:0,pts:0,log:[],ft:0,gain:0};shownFt=0;$('finalCard').hidden=true;$('introCard').hidden=true;$('qcard').hidden=false;geo();view(0,0);$('altNum').textContent='0';showRound()}
 function sink(){if(!(game.timer>0)||st.ft<=0)return;const frac=1/game.timer,drop=SINK*frac;st.ft=Math.max(0,st.ft-drop);shownFt=st.ft;$('altNum').textContent=fmt(Math.round(st.ft/10)*10);view(st.ft,1000,'linear',true);$('plane').classList.add('sinking')}
 new ResizeObserver(()=>{if(!$('playView').hidden){geo();view(st.ft||0,0)}}).observe($('sky'));
-function dots(){$('dots').innerHTML=game.rounds.map((_,k)=>`<i class="${k<st.i?'done':k===st.i?'now':''}"></i>`).join('')}
-function showRound(){$('qcard').scrollTop=0;const r=game.rounds[st.i],q=$('qcard'),num=r.type==='number';st.done=false;
+function dots(){const n=game.rounds.length;$('segs').innerHTML=game.rounds.map((_,k)=>`<i class="${k<st.i?'done':k===st.i&&!$('qcard').hidden?'now':''}"></i>`).join('');$('hudRound').textContent=$('qcard').hidden?(st.log&&st.log.length===n?'Landed':'Ready'):`${st.i+1} / ${n}`;$('dots').innerHTML=game.rounds.map((_,k)=>`<i class="${k<st.i?'done':k===st.i?'now':''}"></i>`).join('')}
+function showRound(){$('qcard').scrollTop=0;$('qcard').classList.remove('revealed');const r=game.rounds[st.i],q=$('qcard'),num=r.type==='number';st.done=false;
  q.style.animation='none';q.offsetHeight;q.style.animation='';
  $('roundLbl').textContent=`Round ${st.i+1} of ${game.rounds.length}`;dots();
  $('qPrompt').textContent=r.prompt||'Untitled prompt';$('qUnit').textContent=r.unit||'';
@@ -479,7 +534,7 @@ function submit(){if(st.done)return;st.done=true;clearInterval(st.tm);clearInter
  renderAList(r,a);
  const vals=[T,...(a?[a.v]:[]),...r.answers.map(x=>x.v)],lo=Math.min(...vals),hi=Math.max(...vals),pos=v=>hi===lo?50:4+((v-lo)/(hi-lo))*92;
  $('nl').innerHTML=`<div class="track"></div><div class="mk t" style="left:${pos(T)}%"><span>${num?'Actual':'Target'} ${esc(fmt(T))}</span></div>`+(a?`<div class="mk y" id="ymk" style="left:${pos(T)}%"><span>You ${esc(fmt(a.v))}</span></div>`:'');
- $('reveal').classList.add('on');setTimeout(()=>{const q=$('qcard');if(q.scrollHeight>q.clientHeight+4)q.scrollTo({top:$('reveal').offsetTop-20,behavior:'smooth'})},350);$('rRecapT').textContent=r.recap||'';$('rRecap').hidden=!(r.recap||'').trim();
+ $('reveal').classList.add('on');$('qcard').classList.add('revealed');setTimeout(()=>{const q=$('qcard');if(q.scrollHeight>q.clientHeight+4)q.scrollTo({top:Math.max(0,$('qPrompt').offsetTop-16),behavior:'smooth'})},350);$('rRecapT').textContent=r.recap||'';$('rRecap').hidden=!(r.recap||'').trim();
  if(a)requestAnimationFrame(()=>requestAnimationFrame(()=>{$('ymk').style.left=pos(a.v)+'%'}));
  if(rar)$('rVal').textContent='';else if(num)countTo($('rVal'),0,T,900,u);else if(a)countTo($('rVal'),T,a.v,900,u);else $('rVal').textContent='—';
  $('burst').innerHTML=g.p>=top()*.8?Array.from({length:18},(_,k)=>{const ang=k/18*6.283,d=90+Math.random()*70,c=['#ff7a1a','#3d8bfd','#ffd23f','#2ec4a6'][k%4];return`<i style="background:${c};--dx:${Math.cos(ang)*d}px;--dy:${Math.sin(ang)*d}px"></i>`}).join(''):'';
@@ -495,13 +550,13 @@ function renderAList(r,a){const box=$('rList'),T=+r.target,u=r.unit?' '+r.unit:'
 function autotype(){const s=game.rounds[st.i].script||'';if(!s||st.done)return;let k=0;$('ans').value='';clearInterval(st.typ);st.typ=setInterval(()=>{$('ans').value=s.slice(0,++k);if(k>=s.length){clearInterval(st.typ);setTimeout(submit,500)}},90)}
 
 $('nextBtn').onclick=()=>{if(st.i<game.rounds.length-1){st.i++;showRound()}else finish()};
-function finish(){$('qcard').hidden=true;const f=$('finalCard');f.hidden=false;f.style.animation='none';f.offsetHeight;f.style.animation='';
+function finish(){$('qcard').hidden=true;st.i=game.rounds.length;dots();const f=$('finalCard');f.hidden=false;f.style.animation='none';f.offsetHeight;f.style.animation='';
  const max=game.rounds.length*top(),ft=Math.round(st.ft/10)*10;
  $('fTitle').textContent=game.title||'Your flight';countTo($('fAlt'),0,ft,1600,'',0);$('fPts').textContent=`${st.pts} of ${max} points`;
  $('fList').innerHTML=st.log.map((l,k)=>`<li style="--d:${.3+k*.15}s"><b>${esc(l.a)}</b><span>${esc(l.g)}</span><b>+${l.p}</b></li>`).join('')}
-$('againBtn').onclick=intro;$('startBtn').onclick=startGame;
+$('againBtn').onclick=intro;$('hudExit').onclick=()=>mode('make');new MutationObserver(()=>{$('hudAlt').textContent=$('altNum').textContent}).observe($('altNum'),{childList:true,characterData:true,subtree:true});$('startBtn').onclick=startGame;
 
-function mode(m){const p=m==='play';$('playView').hidden=!p;$('makeView').hidden=p;$('tabPlay').setAttribute('aria-selected',p);$('tabMake').setAttribute('aria-selected',!p);if(p)intro();else{clearInterval(st.tm);clearInterval(st.typ)}}
+function mode(m){const p=m==='play';document.body.classList.toggle('playing',p);$('playView').hidden=!p;$('makeView').hidden=p;$('tabPlay').setAttribute('aria-selected',p);$('tabMake').setAttribute('aria-selected',!p);if(p)intro();else{clearInterval(st.tm);clearInterval(st.typ)}}
 $('tabMake').onclick=()=>mode('make');$('tabPlay').onclick=()=>mode('play');$('playNow').onclick=()=>mode('play');$('editBtn').onclick=()=>mode('make');
 renderMake(false);
 $('ghRepo').value=repo();$('ghKey').value=key()?'••••••••':'';
