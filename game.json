@@ -6,7 +6,7 @@
    "prompt": "Name something MPA LM handled about this many of in 2026",
    "target": 2029,
    "unit": "",
-   "script": "Sample intakes",
+   "script": "",
    "recap": "Each sample gets moved into its own spot in a fridge or freezer",
    "answers": [
     {
@@ -40,7 +40,7 @@
      "alt": "Sample Intakes"
     }
    ],
-   "type": "answer"
+   "type": "number"
   },
   {
    "prompt": "How many robot calibration steps (X,Y, and Z Axis) were performed by Jared this year? ",
