@@ -123,6 +123,166 @@
   },
   {
    "type": "rarity",
+   "prompt": "Name a project/task Jared worked on in 2026",
+   "target": 0,
+   "unit": "",
+   "script": "",
+   "recap": "",
+   "answers": [
+    {
+     "a": "Reagent Making",
+     "v": 0,
+     "t": 0,
+     "alt": "Reagent, reagents"
+    },
+    {
+     "a": "Inventory",
+     "v": 0,
+     "t": 0,
+     "alt": "Stock"
+    },
+    {
+     "a": "Sample Intakes",
+     "v": 0,
+     "t": 0,
+     "alt": "Intake, samples, intake samples, sample, intakes"
+    },
+    {
+     "a": "DCRs and SOP management",
+     "v": 0,
+     "t": 1,
+     "alt": "SOPs, SOP, DCR, SOP management, DCRs"
+    },
+    {
+     "a": "Creating GPPs",
+     "v": 0,
+     "t": 1,
+     "alt": "GPPs, GPP, New SOP, New SOPs"
+    },
+    {
+     "a": "Workflows",
+     "v": 0,
+     "t": 1,
+     "alt": "Workflow, automation, automations"
+    },
+    {
+     "a": "Robot Calibrations",
+     "v": 0,
+     "t": 1,
+     "alt": "Robot cals, cals, cal, robot, robots"
+    },
+    {
+     "a": "iQue Shutdowns",
+     "v": 0,
+     "t": 1,
+     "alt": "iQue, iQue shutdown, shutdown, iQues"
+    },
+    {
+     "a": "Ordering/Purchasing",
+     "v": 0,
+     "t": 1,
+     "alt": "Ordering items, order, ordering, purchasing"
+    },
+    {
+     "a": "Changing CO2 Tanks",
+     "v": 0,
+     "t": 1,
+     "alt": "CO2, changing co2, changing tanks, tanks, co2 tanks"
+    },
+    {
+     "a": "Re-filling Liquid Nitrogen",
+     "v": 0,
+     "t": 2,
+     "alt": "LN2, liquid nitrogen"
+    },
+    {
+     "a": "New Sample Locations Board",
+     "v": 0,
+     "t": 2,
+     "alt": "Sample locations, location, locations board"
+    },
+    {
+     "a": "Spike Wells",
+     "v": 0,
+     "t": 2,
+     "alt": "Spike, wells, spike well"
+    },
+    {
+     "a": "Lab Tours",
+     "v": 0,
+     "t": 2,
+     "alt": "Lab tour"
+    },
+    {
+     "a": "Safety Onboarding",
+     "v": 0,
+     "t": 2,
+     "alt": "Onboarding, safety"
+    },
+    {
+     "a": "Monthly Batch Record Review for MPA",
+     "v": 0,
+     "t": 2,
+     "alt": "Batch record, QA review, records review, review, records"
+    },
+    {
+     "a": "Pipette Calibration",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "8th floor lab reorganizations",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Presenting in the MPA project review",
+     "v": 0,
+     "t": 2,
+     "alt": "Project review"
+    },
+    {
+     "a": "Drinks for thirsty minds",
+     "v": 0,
+     "t": 3,
+     "alt": "DFTM"
+    },
+    {
+     "a": "Varispan Calibrations",
+     "v": 0,
+     "t": 3,
+     "alt": "Varispan"
+    },
+    {
+     "a": "First Aid training",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Training",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Management of LM",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "LM reagent stability testing",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "type": "rarity",
    "prompt": "Name an Alani Nu Flavor",
    "target": 0,
    "unit": "",
@@ -281,166 +441,6 @@
     },
     {
      "a": "kimaide",
-     "v": 0,
-     "t": 3,
-     "alt": ""
-    }
-   ]
-  },
-  {
-   "type": "rarity",
-   "prompt": "Name a project/task Jared worked on in 2026",
-   "target": 0,
-   "unit": "",
-   "script": "",
-   "recap": "",
-   "answers": [
-    {
-     "a": "Reagent Making",
-     "v": 0,
-     "t": 0,
-     "alt": "Reagent, reagents"
-    },
-    {
-     "a": "Inventory",
-     "v": 0,
-     "t": 0,
-     "alt": "Stock"
-    },
-    {
-     "a": "Sample Intakes",
-     "v": 0,
-     "t": 0,
-     "alt": "Intake, samples, intake samples, sample, intakes"
-    },
-    {
-     "a": "DCRs and SOP management",
-     "v": 0,
-     "t": 1,
-     "alt": "SOPs, SOP, DCR, SOP management, DCRs"
-    },
-    {
-     "a": "Creating GPPs",
-     "v": 0,
-     "t": 1,
-     "alt": "GPPs, GPP, New SOP, New SOPs"
-    },
-    {
-     "a": "Workflows",
-     "v": 0,
-     "t": 1,
-     "alt": "Workflow, automation, automations"
-    },
-    {
-     "a": "Robot Calibrations",
-     "v": 0,
-     "t": 1,
-     "alt": "Robot cals, cals, cal, robot, robots"
-    },
-    {
-     "a": "iQue Shutdowns",
-     "v": 0,
-     "t": 1,
-     "alt": "iQue, iQue shutdown, shutdown, iQues"
-    },
-    {
-     "a": "Ordering/Purchasing",
-     "v": 0,
-     "t": 1,
-     "alt": "Ordering items, order, ordering, purchasing"
-    },
-    {
-     "a": "Changing CO2 Tanks",
-     "v": 0,
-     "t": 1,
-     "alt": "CO2, changing co2, changing tanks, tanks, co2 tanks"
-    },
-    {
-     "a": "Re-filling Liquid Nitrogen",
-     "v": 0,
-     "t": 2,
-     "alt": "LN2, liquid nitrogen"
-    },
-    {
-     "a": "New Sample Locations Board",
-     "v": 0,
-     "t": 2,
-     "alt": "Sample locations, location, locations board"
-    },
-    {
-     "a": "Spike Wells",
-     "v": 0,
-     "t": 2,
-     "alt": "Spike, wells, spike well"
-    },
-    {
-     "a": "Lab Tours",
-     "v": 0,
-     "t": 2,
-     "alt": "Lab tour"
-    },
-    {
-     "a": "Safety Onboarding",
-     "v": 0,
-     "t": 2,
-     "alt": "Onboarding, safety"
-    },
-    {
-     "a": "Monthly Batch Record Review for MPA",
-     "v": 0,
-     "t": 2,
-     "alt": "Batch record, QA review, records review, review, records"
-    },
-    {
-     "a": "Pipette Calibration",
-     "v": 0,
-     "t": 3,
-     "alt": ""
-    },
-    {
-     "a": "8th floor lab reorganizations",
-     "v": 0,
-     "t": 3,
-     "alt": ""
-    },
-    {
-     "a": "Presenting in the MPA project review",
-     "v": 0,
-     "t": 2,
-     "alt": "Project review"
-    },
-    {
-     "a": "Drinks for thirsty minds",
-     "v": 0,
-     "t": 3,
-     "alt": "DFTM"
-    },
-    {
-     "a": "Varispan Calibrations",
-     "v": 0,
-     "t": 3,
-     "alt": "Varispan"
-    },
-    {
-     "a": "First Aid training",
-     "v": 0,
-     "t": 3,
-     "alt": ""
-    },
-    {
-     "a": "Training",
-     "v": 0,
-     "t": 2,
-     "alt": ""
-    },
-    {
-     "a": "Management of LM",
-     "v": 0,
-     "t": 1,
-     "alt": ""
-    },
-    {
-     "a": "LM reagent stability testing",
      "v": 0,
      "t": 3,
      "alt": ""
