@@ -382,13 +382,13 @@ textarea{min-height:90px;font:12px/1.4 ui-monospace,monospace}
 @media(max-width:600px){.ahead.rar,.ans.rar{grid-template-columns:minmax(0,1fr) 110px 40px}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>div:first-child{grid-column:1/-1}.ahead,.ans{grid-template-columns:minmax(0,1fr) 88px 40px}.alts{display:none}}
 </style>
   <section id="makeView">
-    <p class="ver">GitHub version · v1.18 · updated Dec 10, 2026</p>
+    <p class="ver">GitHub version · v1.19 · updated Dec 10, 2026</p>
     <div class="make">
       <div style="display:flex;flex-direction:column;gap:16px">
         <div class="panel">
           <div class="grid3">
             <div><label for="gTitle">Game title</label><input id="gTitle"></div>
-            <div><label for="gTimer">Timer</label><select id="gTimer"><option value="15">15 s</option><option value="25">25 s</option><option value="40">40 s</option><option value="60">60 s</option><option value="0">Off</option></select></div>
+            <div><label for="gTimer">Timer (seconds)</label><div style="display:flex;gap:8px;align-items:center"><input id="gTimer" type="number" min="3" max="600" step="1" inputmode="numeric" style="max-width:110px"><label style="display:flex;gap:6px;align-items:center;margin:0;font-size:14px;color:var(--ink);font-weight:500;white-space:nowrap"><input type="checkbox" id="gNoTimer" style="width:18px;min-height:18px;height:18px"> Off</label></div></div>
             <div><span class="lbl">Rounds</span><div id="gRounds" style="font:800 28px Rubik;line-height:44px">3</div></div>
           </div>
           <p class="note">Sample content from a lab-ops year — numbers are placeholders, swap in your real ones.</p>
@@ -490,9 +490,9 @@ function save(edit){LS.set(KEY,JSON.stringify(game));$('code').value=JSON.string
 
 /* ---------- Make ---------- */
 function renderMake(persist=true){
- $('gTitle').value=game.title;$('gTimer').value=String(game.timer);
+ $('gTitle').value=game.title;$('gTimer').value=game.timer>0?game.timer:(game.lastTimer||25);$('gTimer').disabled=!(game.timer>0);$('gNoTimer').checked=!(game.timer>0);
  const seg=(r,i)=>`<div class="seg" role="group" aria-label="Round type">${[['answer','Closest to a number'],['rarity','Rarest answer'],['number','Guess a number']].map(([v,l])=>`<button type="button" data-act="type" data-v="${v}" aria-pressed="${r.type===v}">${l}</button>`).join('')}</div>`;
- const recap=i=>`<div class="rcx"><label for="rc${i}">Recap — shows after the reveal</label><textarea id="rc${i}" data-f="recap" placeholder="A line or two on the story behind this one">${esc(game.rounds[i].recap)}</textarea></div>`;
+ const recap=i=>`<div class="rcx"><label for="rc${i}">Recap — shows after the reveal</label><textarea id="rc${i}" data-f="recap" placeholder="A line or two on the story behind this one">${esc(game.rounds[i].recap)}</textarea></div><div style="max-width:260px"><label for="tm${i}">Timer for this round (seconds)</label><input id="tm${i}" data-f="timer" type="number" min="0" max="600" step="1" inputmode="numeric" value="${game.rounds[i].timer!=null&&game.rounds[i].timer!==''?esc(game.rounds[i].timer):''}" placeholder="Default (${game.timer>0?game.timer+' s':'off'})"></div>`;
  const del=(j)=>`<button type="button" data-act="delA" aria-label="Remove answer ${j+1}">✕</button>`;
  $('rounds').innerHTML=game.rounds.map((r,i)=>`<div class="panel rc" data-r="${i}">
   <div class="rhead"><h3><span class="num">${i+1}</span>Round ${i+1}</h3><div class="tools">
@@ -535,11 +535,11 @@ function renderMake(persist=true){
  renderTiers();renderRTiers();$('fHead').value=game.final.title||'';$('fNote').value=game.final.note||'';$('fItems').value=(game.final.items||[]).join('\n');$('fShow').checked=game.final.show!==false;save(persist);
 }
 $('gTitle').oninput=e=>{game.title=e.target.value;save()};
-$('gTimer').onchange=e=>{game.timer=+e.target.value;save()};
+$('gTimer').oninput=e=>{const v=Math.round(+e.target.value);if(v>=3&&v<=600){game.timer=v;game.lastTimer=v;save();tmHints()}};$('gTimer').onchange=e=>{let v=Math.round(+e.target.value)||25;v=Math.max(3,Math.min(600,v));e.target.value=v;game.timer=v;game.lastTimer=v;save()};$('gNoTimer').onchange=e=>{if(e.target.checked){game.lastTimer=game.timer>0?game.timer:game.lastTimer;game.timer=0}else game.timer=game.lastTimer||25;$('gTimer').disabled=e.target.checked;$('gTimer').value=game.timer||game.lastTimer||25;save();tmHints()};
 $('rounds').addEventListener('input',e=>{
  const rEl=e.target.closest('[data-r]');if(!rEl)return;const r=game.rounds[+rEl.dataset.r];
  const f=e.target.dataset.f,af=e.target.dataset.af;
- if(f)r[f]=f==='target'?parseFloat(e.target.value):e.target.value;
+ if(f)r[f]=f==='target'?parseFloat(e.target.value):f==='timer'?(e.target.value===''?null:Math.max(0,Math.min(600,Math.round(+e.target.value)))):e.target.value;
  if(af){const a=r.answers[+e.target.closest('[data-a]').dataset.a];a[af]=af==='v'?parseFloat(e.target.value):af==='t'?+e.target.value:e.target.value}
  save();
 });
@@ -625,9 +625,11 @@ function setAlt(climb){$('plane').classList.remove('sinking');const gain=st.gain
  if(climb&&gain>0){sky.classList.add('climb');clearTimeout(st.ct);st.ct=setTimeout(()=>sky.classList.remove('climb'),3200);st.gx=Math.max(-60,(st.gx||0)-Math.min(22,6+gain/900));$('world').style.setProperty('--gx',st.gx)}
  countTo($('altNum'),shownFt,Math.round(to/10)*10,3200,'',0);shownFt=to;st.ft=to;view(to,3200,climb?'cubic-bezier(.45,.05,.3,1)':null);return Math.round(to/10)*10}
 function intro(){clearInterval(st.tm);st={i:0,pts:0,log:[],ft:0,gain:0,gx:0};$('world').style.setProperty('--gx',0);shownFt=0;$('finalCard').hidden=true;$('qcard').hidden=true;$('introCard').hidden=false;geo();view(0,0);$('altNum').textContent='0';
- $('iTitle').textContent=game.title||'Your flight';{const R=game.rounds,ty=new Set(R.map(r=>r.type||'answer'));$('iHow').innerHTML=`<div><b>${game.timer>0?game.timer:'∞'}</b><span>${game.timer>0?'seconds per prompt':'no timer'}</span></div><div><b>${R.length}</b><span>prompt${R.length===1?'':'s'}</span></div>`;const L=[];if(ty.has('answer'))L.push(['target','Closest wins','Name the answer nearest the target number']);if(ty.has('rarity'))L.push(['gem','Go rare','Rarer answers climb higher']);if(ty.has('number'))L.push(['hash','Guess the number','The closer your guess, the higher you fly']);if(game.timer>0)L.push(['clock','Be quick','The plane sinks while the clock runs']);const IC={target:'<span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>',gem:'<span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 18 3-18"/></svg></span>',hash:'<span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg></span>',clock:'<span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>'};$('iRules').innerHTML=L.map(([k,t,d])=>`<li>${IC[k]}<div><b>${t}</b><small>${d}</small></div></li>`).join('')}const n=game.rounds.length;$('iMeta').textContent=`${n} round${n===1?'':'s'}`+(game.timer>0?` · ${game.timer} seconds each`:' · no timer');dots();setTimeout(()=>$('startBtn').focus(),50)}
+ $('iTitle').textContent=game.title||'Your flight';{const R=game.rounds,ty=new Set(R.map(r=>r.type||'answer'));const secs=R.map(secsFor),pos=[...new Set(secs.filter(x=>x>0))].sort((a,b)=>a-b),anyOff=secs.some(x=>!(x>0));$('iHow').innerHTML=`<div><b>${!pos.length?'∞':pos.length===1?pos[0]:pos[0]+'–'+pos[pos.length-1]}</b><span>${!pos.length?'no timer':anyOff?'seconds on timed prompts':'seconds per prompt'}</span></div><div><b>${R.length}</b><span>prompt${R.length===1?'':'s'}</span></div>`;const L=[];if(ty.has('answer'))L.push(['target','Closest wins','Name the answer nearest the target number']);if(ty.has('rarity'))L.push(['gem','Go rare','Rarer answers climb higher']);if(ty.has('number'))L.push(['hash','Guess the number','The closer your guess, the higher you fly']);if(R.some(r=>secsFor(r)>0))L.push(['clock','Be quick','The plane sinks while the clock runs']);const IC={target:'<span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>',gem:'<span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 18 3-18"/></svg></span>',hash:'<span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg></span>',clock:'<span class=\"ic\" aria-hidden=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>'};$('iRules').innerHTML=L.map(([k,t,d])=>`<li>${IC[k]}<div><b>${t}</b><small>${d}</small></div></li>`).join('')}const n=game.rounds.length;$('iMeta').textContent=`${n} round${n===1?'':'s'}`+(game.timer>0?` · ${game.timer} seconds each`:' · no timer');dots();setTimeout(()=>$('startBtn').focus(),50)}
 function startGame(){st={i:0,pts:0,log:[],ft:0,gain:0,gx:0};$('world').style.setProperty('--gx',0);shownFt=0;$('finalCard').hidden=true;$('introCard').hidden=true;$('qcard').hidden=false;geo();view(0,0);$('altNum').textContent='0';showRound()}
-function sink(){if(!(game.timer>0)||st.ft<=0)return;const frac=1/game.timer,drop=SINK*frac;st.ft=Math.max(0,st.ft-drop);shownFt=st.ft;$('altNum').textContent=fmt(Math.round(st.ft/10)*10);view(st.ft,1000,'linear',true);$('plane').classList.add('sinking')}
+function tmHints(){document.querySelectorAll('[data-f="timer"]').forEach(x=>x.placeholder=`Default (${game.timer>0?game.timer+' s':'off'})`)}
+function secsFor(r){return r&&r.timer!=null&&r.timer!==''&&!isNaN(+r.timer)?+r.timer:(game.timer>0?+game.timer:0)}
+function sink(){if(!(st.T>0)||st.ft<=0)return;const frac=1/st.T,drop=SINK*frac;st.ft=Math.max(0,st.ft-drop);shownFt=st.ft;$('altNum').textContent=fmt(Math.round(st.ft/10)*10);view(st.ft,1000,'linear',true);$('plane').classList.add('sinking')}
 new ResizeObserver(()=>{if(!$('playView').hidden){geo();view(st.ft||0,0)}}).observe($('sky'));
 function dots(){const n=game.rounds.length;$('segs').innerHTML=game.rounds.map((_,k)=>`<i class="${st.log&&st.log[k]?'g'+st.log[k].c:k===st.i&&!$('qcard').hidden?'now':''}"></i>`).join('');$('hudRound').textContent=$('qcard').hidden?(st.log&&st.log.length===n?'Landed':'Ready'):`${st.i+1} / ${n}`;$('dots').innerHTML=game.rounds.map((_,k)=>`<i class="${k<st.i?'done':k===st.i?'now':''}"></i>`).join('')}
 function showRound(){$('qcard').scrollTop=0;$('qcard').classList.remove('revealed');const r=game.rounds[st.i],q=$('qcard'),num=r.type==='number';st.done=false;
@@ -639,11 +641,11 @@ function showRound(){$('qcard').scrollTop=0;$('qcard').classList.remove('reveale
  const inp=$('ans');inp.value='';inp.disabled=false;inp.placeholder=num?'Type a number':rar?'The rarer the better':'Type your answer';inp.inputMode=num?'decimal':'text';
  $('goBtn').disabled=false;
  $('reveal').classList.remove('on');clearInterval(st.tm);
- const ring=$('ring');ring.hidden=!(game.timer>0);
- if(game.timer>0){st.left=game.timer;$('ringProg').style.transition='none';$('ringProg').style.strokeDashoffset=0;$('ringProg').offsetWidth;$('ringProg').style.transition='';tick();
+ st.T=secsFor(r);const ring=$('ring');ring.hidden=!(st.T>0);
+ if(st.T>0){st.left=st.T;$('ringProg').style.transition='none';$('ringProg').style.strokeDashoffset=0;$('ringProg').offsetWidth;$('ringProg').style.transition='';tick();
   st.tm=setInterval(()=>{st.left--;tick();sink();if(st.left<=0){clearInterval(st.tm);submit()}},1000)}
  setTimeout(()=>inp.focus(),50)}
-function tick(){$('ringNum').textContent=st.left;$('ringProg').style.strokeDashoffset=CIRC*(1-st.left/game.timer);$('ring').classList.toggle('low',st.left<=5&&st.left>0)}
+function tick(){$('ringNum').textContent=st.left;$('ringProg').style.strokeDashoffset=CIRC*(1-st.left/st.T);$('ring').classList.toggle('low',st.left<=5&&st.left>0)}
 function submit(){if(st.done)return;st.done=true;clearInterval(st.tm);clearInterval(st.typ);$('ring').classList.remove('low');
  const r=game.rounds[st.i],num=r.type==='number',typed=$('ans').value.trim(),u=r.unit?' '+r.unit:'',T=+r.target;
  let a=null;if(num){const n=parseFloat(typed.replace(/[,\s]/g,'').replace(/[−–]/g,'-'));if(!isNaN(n))a={a:'Guess',v:n}}else a=match(r,typed);
