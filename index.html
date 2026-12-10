@@ -39,11 +39,17 @@ body.playing .play>.skybox{position:absolute;inset:0;border-radius:0;height:auto
 body.playing .alt{display:none}
 body.playing .dots{display:none}
 body.playing #skyline{left:max(2vw,calc(28vw - 20vh))!important;transform:none!important;height:clamp(220px,44vh,440px)!important}
-body.playing .pl{left:26%}
+body.playing .pl{left:26%;--pw:clamp(180px,16vw,260px);width:var(--pw);margin-left:calc(var(--pw)/-2)}
+body.playing .rwy{height:30px;bottom:24px;background-size:100% 4px;background-image:repeating-linear-gradient(90deg,transparent 0 30px,#f2f2f2 30px 66px)}
+body.playing .rlights{bottom:57px;background-size:40px 6px;height:6px;background-image:radial-gradient(circle,#fff4b0 2.4px,transparent 3px)}
+body.playing .taxi{bottom:128px;height:4px}
+body.playing .play>.qcard{padding:22px 24px;gap:14px}
+body.playing #qPrompt{font-size:clamp(22px,2.2vw,30px)!important}
+body.playing .target b{font-size:clamp(44px,5vw,64px)}
 body.playing .hud{display:flex;position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:6;align-items:center;gap:14px;background:rgba(11,27,51,.84);color:#fff;border-radius:999px;padding:6px 6px 6px 20px;width:min(780px,calc(100% - 32px));box-shadow:0 8px 24px rgba(11,27,51,.2)}
 .hud .segs{display:flex;gap:5px;flex:1}.hud .segs i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.22);transition:background .4s}.hud .segs i.done{background:#fff}.hud .segs i.now{background:var(--acc)}
 .hud .hr{font:700 15px Inter;opacity:.85;white-space:nowrap}.hud .alt2{font:800 20px Rubik;white-space:nowrap;font-variant-numeric:tabular-nums}.hud .alt2 small{font:600 13px Inter;opacity:.75;margin-left:3px}
-.hud button{min-height:40px;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;font-size:14px;padding:0 16px}
+.hud button{min-height:36px;min-width:36px;padding:0;border:0;background:transparent;color:#fff;opacity:.35;border-radius:50%;display:grid;place-items:center}.hud button:hover,.hud button:focus-visible{opacity:.9;background:rgba(255,255,255,.12)}
 body.playing .play>.qcard{position:absolute;z-index:5;right:max(4vw,20px);top:76px;bottom:20px;margin:auto 0;height:fit-content;width:min(540px,44vw);max-height:calc(100dvh - 96px);overflow-y:auto;background:light-dark(rgba(255,255,255,.95),rgba(19,36,74,.95));box-shadow:0 24px 60px rgba(11,27,51,.28)}
 body.playing .reveal{background:light-dark(#f1f6ff,#0e1d3e)}
 body.playing .qcard.revealed .meta{display:none}
@@ -182,7 +188,7 @@ body.playing .qcard.revealed .meta{display:none}
             <text x="19" y="44.5" font-family="Rubik,Inter,Arial,sans-serif" font-weight="800" font-size="10.5" letter-spacing=".5" fill="#1f3f7a">INTG</text>
           </svg></div></div>
         <div class="alt"><b id="altNum">0</b><span>feet</span></div>
-        <div class="hud" id="hud"><span class="hr" id="hudRound">Ready</span><div class="segs" id="segs"></div><span class="alt2"><span id="hudAlt">0</span><small>ft</small></span><button id="hudExit" type="button">Edit game</button></div>
+        <div class="hud" id="hud"><span class="hr" id="hudRound">Ready</span><div class="segs" id="segs"></div><span class="alt2"><span id="hudAlt">0</span><small>ft</small></span><button id="hudExit" type="button" aria-label="Edit game" title="Edit game"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>
       </div>
 
 <style>
@@ -197,21 +203,24 @@ body.playing .qcard.revealed .meta{display:none}
 .target b{font:800 clamp(52px,8vw,84px) Rubik;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1}
 .target span{font-size:18px;color:var(--mut);font-weight:600}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{flex:1 1 220px;font-size:20px;font-family:Rubik;min-height:56px}.row .pri{min-height:56px;padding:0 24px;font-size:17px}
-.reveal{border-radius:18px;background:var(--soft);padding:20px;display:none;gap:12px;flex-direction:column;position:relative;overflow:hidden}
+.reveal{border-radius:18px;background:var(--soft);padding:16px;display:none;gap:10px;flex-direction:column;position:relative;overflow:hidden}
 .reveal.on{display:flex;animation:rise .4s ease}
-.grade{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.grade .g{font:800 30px Rubik;animation:pop .55s cubic-bezier(.3,1.6,.5,1) both .9s}
-.grade .p{font:800 38px Rubik;color:var(--acc);animation:pop .55s cubic-bezier(.3,1.6,.5,1) both 1.05s}
-@keyframes pop{from{opacity:0;transform:scale(.4)}}
-.ansline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.val{font:700 clamp(26px,4vw,36px) Rubik;font-variant-numeric:tabular-nums;white-space:nowrap}
-.nl{position:relative;height:64px;margin:0 8px}
-.nl .track{position:absolute;left:0;right:0;top:30px;height:6px;border-radius:6px;background:var(--line)}
+.ansline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ansline .l2{color:var(--mut);font-size:15px}.ansline b{font:700 20px Rubik}.ansline .val{color:var(--mut);font:600 16px Inter;white-space:nowrap}
+.grade{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font:700 15px Inter;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both .9s}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.badge.c0{background:#dcfce7;color:#15803d}.badge.c1{background:#ecfccb;color:#4d7c0f}.badge.c2{background:#fef9c3;color:#a16207}.badge.c3{background:#ffedd5;color:#c2410c}.badge.c4,.badge.cx{background:#fee2e2;color:#b91c1c}
+.badge.r0{background:#e6edf6;color:#334a6b}.badge.r1{background:#dcefe6;color:#1f6b4a}.badge.r2{background:#dde6ff;color:#2f4fb5}.badge.r3{background:#efe0ff;color:#6b2fb5}.badge.r4{background:#ffe6cc;color:#8a3c00}
+.grade .off{font:600 15px Inter;color:var(--ink)}
+.grade .p{margin-left:auto;font:800 24px Rubik;color:var(--acc);animation:pop .5s cubic-bezier(.3,1.6,.5,1) both 1s}
+.val{font-variant-numeric:tabular-nums}
+.nl{position:relative;height:58px;margin:0 6px}
+.nl .track{position:absolute;left:0;right:0;top:24px;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
 .mk{position:absolute;top:0;bottom:0;width:0;transition:left .9s cubic-bezier(.2,.8,.2,1)}
-.mk::before{content:"";position:absolute;left:-7px;top:26px;width:14px;height:14px;border-radius:50%}
 .mk span{position:absolute;left:0;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap}
-.mk.t::before{background:var(--acc);border-radius:3px;transform:rotate(45deg)}.mk.t span{top:0;color:var(--acc)}
-.mk.y::before{background:var(--ink)}.mk.y span{bottom:0}
+.mk.t::before{content:"";position:absolute;left:-1.5px;top:18px;width:3px;height:22px;border-radius:2px;background:var(--ink)}.mk.t span{bottom:0}
+.mk.y::before{content:"";position:absolute;left:-8px;top:21px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-sizing:border-box}.mk.y span{top:0;color:var(--mut)}
+.next{width:100%;min-height:52px;font-size:17px}
 .burst i{position:absolute;left:50%;top:40%;width:10px;height:10px;border-radius:2px;animation:fly 1s ease-out forwards 1s;opacity:0}
 @keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(260deg)}}
 .final ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
@@ -240,13 +249,13 @@ body.playing .qcard.revealed .meta{display:none}
         </form>
         <div class="reveal" id="reveal" aria-live="polite">
           <div class="burst" id="burst" aria-hidden="true"></div>
-          <div class="grade"><span class="g" id="rGrade"></span><span class="p" id="rPts"></span></div>
-          <div class="ansline"><span id="rAns" style="font-weight:600;font-size:18px"></span><span class="val" id="rVal"></span></div>
-          <div class="nl" id="nl"><div class="track"></div></div>
+          <div class="ansline"><span class="l2" id="rLbl">You said</span><b id="rAns"></b><span class="val" id="rVal"></span></div>
+          <div class="nl" id="nl"></div>
+          <div class="grade"><span class="badge" id="rGrade"></span><span class="off" id="rOff"></span><span class="p" id="rPts"></span></div>
           <p class="note" id="rNote"></p>
           <div class="alist" id="rList" hidden><span class="lbl" id="rListH" style="margin:0 0 6px"></span><ol></ol></div>
           <div class="recap" id="rRecap" hidden><span class="lbl" style="margin:0">The story</span><p id="rRecapT"></p></div>
-          <div class="row"><button class="pri" id="nextBtn" type="button">Next round</button></div>
+          <button class="pri next" id="nextBtn" type="button">Next round</button>
         </div>
       </div>
 
@@ -503,15 +512,15 @@ const norm=s=>String(s).toLowerCase().replace(/[−–]/g,'-').replace(/[^a-z0-9
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
 function match(r,txt){const t=norm(txt);if(!t)return null;for(const a of r.answers){const keys=[a.a,...String(a.alt||'').split(',')].map(norm).filter(Boolean);if(keys.some(k=>k===t||(k.length>4&&lev(k,t)<=1)))return a}
  if(t.length>=4){const c=r.answers.filter(a=>norm(a.a).includes(t));if(c.length)return c.sort((x,y)=>(+x.t||0)-(+y.t||0))[0]}return null}
-function grade(r,a){if(!a)return{g:r.type==='number'?'No guess':'Not on the list',p:0};if(r.type==='rarity'){const t=game.rtiers[Math.min(+a.t||0,game.rtiers.length-1)];return{g:t.n,p:+t.p||0}}const t=+r.target,off=Math.abs(a.v-t)/Math.max(Math.abs(t),1)*100;
+function grade(r,a){if(!a)return{g:r.type==='number'?'No guess':'Not on the list',p:0};if(r.type==='rarity'){const ti=Math.min(+a.t||0,game.rtiers.length-1),t=game.rtiers[ti];return{g:t.n,p:+t.p||0,r:Math.min(ti,4)}}const t=+r.target,off=Math.abs(a.v-t)/Math.max(Math.abs(t),1)*100;
  const ts=[...game.tiers].sort((x,y)=>(x.w??Infinity)-(y.w??Infinity));
- for(const x of ts)if(x.w==null||off<=x.w)return{g:x.n,p:+x.p||0};return{g:'Miss',p:0}}
+ for(let i=0;i<ts.length;i++){const x=ts[i];if(x.w==null||off<=x.w)return{g:x.n,p:+x.p||0,k:Math.min(i,4),off}}return{g:'Miss',p:0,k:4,off}}
 
 /* ---------- Play ---------- */
 let st={},shownFt=0;
 function countTo(el,from,to,dur,suffix='',dec=1){const t0=performance.now(),m=10**dec;const step=n=>{const k=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round((from+(to-from)*e)*m)/m)+suffix;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 const SINK=2400,W={H:0,box:0,g:26};
-function geo(){const sky=$('sky');const bx=sky.clientHeight,gh=Math.round(Math.max(150,bx*.34));$('gnd').style.height=gh+'px';const ap=$('airport');ap.style.bottom=(gh-2)+'px';ap.style.height=Math.min(150,bx*.28)+'px';const sk=$('skyline'),skH=sk.getBoundingClientRect().height,gb=Math.round(gh-skH*.72);sk.style.bottom=gb+'px';$('cityRiv').style.bottom=gb+'px';$('cityLand').style.bottom='-3000px';$('cityLand').style.height=(gb+3000)+'px';W.box=sky.clientHeight;W.g=36-$('plane').offsetHeight*(14/70);W.H=Math.max(W.box*4,1600);$('world').style.height=W.H+'px';[10000,20000,30000].forEach((f,k)=>$('m'+k).style.bottom=altY(f)+'px')}
+function geo(){const sky=$('sky');const bx=sky.clientHeight,fs=document.body.classList.contains('playing')&&innerWidth>760,gh=Math.round(Math.max(150,bx*(fs?.27:.34)));$('gnd').style.height=gh+'px';const ap=$('airport');ap.style.bottom=(gh-2)+'px';ap.style.height=Math.min(fs?240:150,bx*(fs?.3:.28))+'px';const sk=$('skyline'),skH=sk.getBoundingClientRect().height,gb=Math.round(gh-skH*.72);sk.style.bottom=gb+'px';$('cityRiv').style.bottom=gb+'px';$('cityLand').style.bottom='-3000px';$('cityLand').style.height=(gb+3000)+'px';W.box=sky.clientHeight;{const rw=document.querySelector('.rwy');W.g=parseFloat(getComputedStyle(rw).bottom)+rw.offsetHeight-$('plane').offsetHeight*(14/70)}W.H=Math.max(W.box*4,1600);$('world').style.height=W.H+'px';[10000,20000,30000].forEach((f,k)=>$('m'+k).style.bottom=altY(f)+'px')}
 const altY=f=>W.g+(Math.max(0,f)/38000)*(W.H-W.box*.55);
 function view(f,dur,ease,lock){const y=altY(f),c=lock&&W.c!=null?W.c:Math.max(0,Math.min(y-W.box*.42,W.H-W.box));W.c=c;const tr=dur+'ms '+(ease||'cubic-bezier(.2,.8,.2,1)');
  $('world').style.transition='transform '+tr;$('plane').style.transition='bottom '+tr;
@@ -545,22 +554,30 @@ function submit(){if(st.done)return;st.done=true;clearInterval(st.tm);clearInter
  let a=null;if(num){const n=parseFloat(typed.replace(/[,\s]/g,'').replace(/[−–]/g,'-'));if(!isNaN(n))a={a:'Guess',v:n}}else a=match(r,typed);
  const g=grade(r,a);st.pts+=g.p;st.gain=g.p/(game.rounds.length*top())*38000;st.log.push({a:num?(a?`${r.prompt.slice(0,38)}${r.prompt.length>38?'…':''} — ${fmt(a.v)}`:'No guess'):(a?a.a:(typed||'No answer')),g:g.g,p:g.p});
  $('ans').disabled=true;$('goBtn').disabled=true;
- $('rGrade').textContent=g.g;$('rPts').textContent='+'+g.p;
+ const rar=r.type==='rarity';
+ $('rGrade').textContent=g.g;$('rGrade').className='badge '+(g.r!=null?'r'+g.r:g.k!=null?'c'+g.k:'cx');$('rPts').textContent=`+${g.p} pts`;
  $('nextBtn').textContent=st.i<game.rounds.length-1?'Next round':'See final altitude';
- if(num){$('rAns').textContent=a?`You guessed ${fmt(a.v)}${u}`:(typed?`“${typed}” isn't a number`:'Out of time');
-  $('rNote').textContent=a?`Off by ${fmt(Math.abs(a.v-T))}${u} (${fmt(Math.abs(a.v-T)/Math.max(Math.abs(T),1)*100)}%)`:'';
-  $('qTarget').textContent=fmt(T)}
- else if(r.type==='rarity'){$('rAns').textContent=a?a.a:(typed?`“${typed}”`:'Out of time');$('rNote').textContent=`${r.answers.filter(x=>x.a).length} answers on the list`}
- else{$('rAns').textContent=a?a.a:(typed?`“${typed}”`:'Out of time');
-  const best=[...r.answers].sort((x,y)=>Math.abs(x.v-T)-Math.abs(y.v-T))[0];
-  $('rNote').textContent=best&&(!a||best.a!==a.a)?`Closest on the list: ${best.a} (${fmt(best.v)}${u})`:'That was the closest answer on the list.'}
- const rar=r.type==='rarity';$('nl').hidden=rar;
+ const offTxt=(v)=>{const d=v-T,pc=Math.abs(d)/Math.max(Math.abs(T),1)*100;return d===0?'Exactly right':`${fmt(Math.round(pc*10)/10)}% ${d>0?'over':'under'}`};
+ $('rLbl').textContent=a?(num?'You guessed':'You said'):'';
+ $('rAns').textContent=a?(num?`${fmt(a.v)}${u}`:a.a):(typed?`“${typed}” ${num?"isn't a number":'— not on the list'}`:'Out of time');
+ $('rVal').textContent=a&&!num&&!rar?`· ${fmt(a.v)}${u}`:'';
+ $('rOff').textContent=a&&!rar?offTxt(a.v):'';
+ if(num)$('qTarget').textContent=fmt(T);
+ if(rar)$('rNote').textContent=`${r.answers.filter(x=>x.a).length} answers on the list`;
+ else if(num)$('rNote').textContent=`The answer: ${fmt(T)}${u}`;
+ else{const best=[...r.answers].sort((x,y)=>Math.abs(x.v-T)-Math.abs(y.v-T))[0];$('rNote').textContent=best&&(!a||best.a!==a.a)?`Closest on the list: ${best.a} (${fmt(best.v)}${u})`:'That was the closest answer on the list.'}
+ $('nl').hidden=rar;
  renderAList(r,a);
- const vals=[T,...(a?[a.v]:[]),...r.answers.map(x=>x.v)],lo=Math.min(...vals),hi=Math.max(...vals),pos=v=>hi===lo?50:4+((v-lo)/(hi-lo))*92;
- $('nl').innerHTML=`<div class="track"></div><div class="mk t" style="left:${pos(T)}%"><span>${num?'Actual':'Target'} ${esc(fmt(T))}</span></div>`+(a?`<div class="mk y" id="ymk" style="left:${pos(T)}%"><span>You ${esc(fmt(a.v))}</span></div>`:'');
+ const at=Math.abs(T)||1,vals=[T,T-at*.4,T+at*.4,...(a?[a.v]:[]),...(num?[]:r.answers.map(x=>x.v))],lo=Math.min(...vals),hi=Math.max(...vals),pos=v=>hi===lo?50:Math.max(0,Math.min(100,((v-lo)/(hi-lo))*100));
+ const ws=[...game.tiers].filter(x=>x.w!=null).map(x=>+x.w).sort((p,q)=>p-q),cols=['#22c55e','#a3d93b','#facc15','#fb923c','#ef4444'];
+ let stops=[];const n=ws.length;const edge=(w,sgn)=>pos(T+sgn*at*w/100);
+ let prev=0;for(let i=n-1;i>=0;i--){const x=edge(ws[i],-1);stops.push(`${cols[Math.min(i+1,4)]} ${prev}% ${x}%`);prev=x}
+ const mid=edge(ws[0],1);stops.push(`${cols[0]} ${prev}% ${mid}%`);prev=mid;
+ for(let i=1;i<n;i++){const x=edge(ws[i],1);stops.push(`${cols[Math.min(i,4)]} ${prev}% ${x}%`);prev=x}
+ stops.push(`${cols[Math.min(n,4)]} ${prev}% 100%`);
+ $('nl').innerHTML=`<div class="track" style="background:linear-gradient(90deg,${stops.join(',')})"></div><div class="mk t" style="left:${pos(T)}%"><span>${num?'Answer':'Target'} ${esc(fmt(T))}</span></div>`+(a?`<div class="mk y" id="ymk" style="left:${pos(T)}%"><span>You ${esc(fmt(a.v))}</span></div>`:'');
  $('reveal').classList.add('on');$('qcard').classList.add('revealed');setTimeout(()=>{const q=$('qcard');if(q.scrollHeight>q.clientHeight+4)q.scrollTo({top:Math.max(0,$('qPrompt').offsetTop-16),behavior:'smooth'})},350);$('rRecapT').textContent=r.recap||'';$('rRecap').hidden=!(r.recap||'').trim();
  if(a)requestAnimationFrame(()=>requestAnimationFrame(()=>{$('ymk').style.left=pos(a.v)+'%'}));
- if(rar)$('rVal').textContent='';else if(num)countTo($('rVal'),0,T,900,u);else if(a)countTo($('rVal'),T,a.v,900,u);else $('rVal').textContent='—';
  $('burst').innerHTML=g.p>=top()*.8?Array.from({length:18},(_,k)=>{const ang=k/18*6.283,d=90+Math.random()*70,c=['#ff7a1a','#3d8bfd','#ffd23f','#2ec4a6'][k%4];return`<i style="background:${c};--dx:${Math.cos(ang)*d}px;--dy:${Math.sin(ang)*d}px"></i>`}).join(''):'';
  setTimeout(()=>setAlt(true),900)}
 $('ansForm').onsubmit=e=>{e.preventDefault();submit()};
