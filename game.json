@@ -260,17 +260,14 @@
      "v": 0,
      "t": 3,
      "alt": ""
+    },
+    {
+     "a": "Liquid nitrogen inventorying",
+     "v": 0,
+     "t": 4,
+     "alt": ""
     }
    ]
-  },
-  {
-   "prompt": "How many automations did all of Jared’s boards use in October? ",
-   "target": 8636,
-   "unit": "automations",
-   "script": "",
-   "recap": "While this number looks high, it was only 3.45% used of the total action allotment for the month",
-   "answers": [],
-   "type": "number"
   },
   {
    "prompt": "How long in miles is I76 through Pennsylvania?",
@@ -280,6 +277,15 @@
    "answers": [],
    "type": "number",
    "recap": "I drove ~6,032 miles to and from Integral throughout 2026. And most importantly, that’s about: 184 parallel parks in UCity"
+  },
+  {
+   "prompt": "How many automations did all of Jared’s boards use in October? ",
+   "target": 8636,
+   "unit": "automations",
+   "script": "",
+   "recap": "While this number looks high, it was only 3.45% used of the total action allotment for the month",
+   "answers": [],
+   "type": "number"
   },
   {
    "type": "rarity",
