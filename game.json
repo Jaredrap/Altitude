@@ -3,6 +3,20 @@
  "timer": 25,
  "rounds": [
   {
+   "prompt": "Name a project or task Jared worked on in 2026?",
+   "target": 100,
+   "unit": "",
+   "script": "",
+   "answers": [
+    {
+     "a": "Reagents",
+     "v": 0,
+     "alt": ""
+    }
+   ],
+   "type": "rarity"
+  },
+  {
    "prompt": "Name something MPA LM handled about this many of in 2026",
    "target": 2029,
    "unit": "",
@@ -41,20 +55,6 @@
     }
    ],
    "type": "answer"
-  },
-  {
-   "prompt": "Name a project or task Jared worked on in 2026?",
-   "target": 100,
-   "unit": "",
-   "script": "",
-   "answers": [
-    {
-     "a": "Reagents",
-     "v": 0,
-     "alt": ""
-    }
-   ],
-   "type": "rarity"
   },
   {
    "prompt": "How many robot calibration steps (X,Y, and Z Axis) were performed by Jared this year? ",
