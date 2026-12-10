@@ -3,105 +3,71 @@
  "timer": 25,
  "rounds": [
   {
-   "prompt": "Name something the lab handled about this many of in 2026",
-   "target": 1000,
-   "unit": "items",
+   "prompt": "Name something MPA LM handled about this many of in 2026",
+   "target": 2029,
+   "unit": "",
    "script": "Sample intakes",
-   "recap": "Every one of those now lands on the new Sample Intake board instead of a spreadsheet.",
+   "recap": "",
    "answers": [
     {
-     "a": "Sample intakes",
-     "v": 940,
+     "a": "Samples",
+     "v": 2029,
      "alt": "intakes, samples received"
     },
     {
      "a": "Reagent orders",
-     "v": 610,
+     "v": 340,
      "alt": "orders, purchase orders"
     },
     {
-     "a": "Freezer box positions mapped",
-     "v": 1300,
-     "alt": "box positions, freezer positions"
+     "a": "Inventory orders placed",
+     "v": 526,
+     "alt": ""
     },
     {
-     "a": "Labels printed",
-     "v": 2400,
-     "alt": "labels, barcodes"
+     "a": "Items consumed",
+     "v": 2830,
+     "alt": ""
+    },
+    {
+     "a": "Robot calibrations",
+     "v": 233,
+     "alt": ""
+    },
+    {
+     "a": "Intakes",
+     "v": 486,
+     "alt": ""
     }
-   ]
+   ],
+   "type": "answer"
   },
   {
-   "prompt": "Name a monday.com build, by number of automations in it",
-   "target": 12,
+   "prompt": "How many robot calibration steps (X,Y, and Z Axis) were performed by Jared this year? ",
+   "target": 2609,
+   "unit": "Steps",
+   "script": "",
+   "recap": "The real question: how many times did Frank have to grease the robot parts? ",
+   "answers": [],
+   "type": "number"
+  },
+  {
+   "prompt": "How many automations did all of Jared’s boards use in October? ",
+   "target": 8636,
    "unit": "automations",
-   "script": "Stock Inventory board",
-   "recap": "Stock Inventory now logs burn rate on its own, so reorders happen before we run out.",
-   "answers": [
-    {
-     "a": "Stock Inventory board",
-     "v": 14,
-     "alt": "stock inventory, inventory"
-    },
-    {
-     "a": "Sample Intakes v2",
-     "v": 9,
-     "alt": "sample intake, intakes v2"
-    },
-    {
-     "a": "Sample Locations board",
-     "v": 6,
-     "alt": "sample locations, locations"
-    },
-    {
-     "a": "Order requests",
-     "v": 4,
-     "alt": "orders board"
-    }
-   ]
+   "script": "",
+   "recap": "While this number looks high, it was only 3.45% used of the total action allotment for the month",
+   "answers": [],
+   "type": "number"
   },
   {
-   "prompt": "Name a place samples live, by temperature",
-   "target": -80,
-   "unit": "°C",
-   "script": "-80 freezer",
-   "recap": "Every freezer box position is now mapped, so intakes get a storage spot automatically.",
-   "answers": [
-    {
-     "a": "-80 freezer",
-     "v": -80,
-     "alt": "minus 80, negative 80, -80"
-    },
-    {
-     "a": "-30 freezer",
-     "v": -30,
-     "alt": "minus 30, -30"
-    },
-    {
-     "a": "4 degree fridge",
-     "v": 4,
-     "alt": "fridge, cold room"
-    },
-    {
-     "a": "Liquid nitrogen",
-     "v": -196,
-     "alt": "ln2, dewar"
-    },
-    {
-     "a": "Jared's desk",
-     "v": 21,
-     "alt": "desk, bench"
-    }
-   ]
-  },
-  {
+   "prompt": "How long in miles is I76 through Pennsylvania?",
+   "target": 350.97,
+   "unit": "Miles",
+   "script": "",
+   "answers": [],
    "type": "number",
-   "prompt": "How many hours did the new intake workflow save the lab this year?",
-   "target": 120,
-   "unit": "hours",
-   "script": "100",
-   "recap": "Next up for 2027: a LIMS pilot with DataMatrix labels.",
-   "answers": []
+   "recap": "I drove ~6,032 miles to and from Integral throughout 2026. And most importantly, that’s about: 184 parallel parks in UCity"
   }
  ],
  "tiers": [

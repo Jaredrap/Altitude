@@ -234,7 +234,6 @@ textarea{min-height:90px;font:12px/1.4 ui-monospace,monospace}
           </div>
           <p class="note">Sample content from a lab-ops year — numbers are placeholders, swap in your real ones.</p>
           <p class="note" id="saveSt" aria-live="polite" style="font-weight:600"></p>
-          <button id="useRepo" type="button" hidden>Load the GitHub version instead</button>
         </div>
         <div id="rounds" style="display:flex;flex-direction:column;gap:16px"></div>
         <button id="addRound" class="add" type="button">+ Add round</button>
@@ -248,6 +247,13 @@ textarea{min-height:90px;font:12px/1.4 ui-monospace,monospace}
         <div><label for="code">Game code — paste into game.json on GitHub to update both computers</label><textarea id="code" spellcheck="false"></textarea></div>
         <div class="row" style="gap:6px"><button id="copyCode" type="button">Copy</button><button id="loadCode" type="button">Load</button><button id="resetSample" class="ghost" type="button">Reset sample</button></div>
         <p class="note" id="msg" aria-live="polite"></p>
+        <details id="syncBox" style="border-top:2px solid var(--line);padding-top:12px">
+          <summary style="font-weight:700;cursor:pointer;min-height:32px">Sync edits to GitHub</summary>
+          <p class="note" style="margin:8px 0">Paste your GitHub key once on each phone or computer you edit from. Edits then save to the repo, and every browser opens the latest version. Browsers without a key can still play.</p>
+          <label for="ghRepo">Repo (owner/name)</label><input id="ghRepo" placeholder="yourname/altitude" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <label for="ghKey" style="margin-top:8px">GitHub key</label><input id="ghKey" type="password" placeholder="github_pat_…" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <div class="row" style="gap:6px;margin-top:8px"><button id="ghSave" class="pri" type="button">Save key</button><button id="ghForget" class="ghost" type="button">Forget key</button></div>
+        </details>
       </aside>
     </div>
   </section>
@@ -284,11 +290,27 @@ function renderTiers(){$('tiers').innerHTML='<span class="h">Name</span><span cl
  ${t.w==null?'<span class="any">anything else</span>':`<input aria-label="Tier ${k+1} within percent" data-k="${k}" data-tf="w" type="number" step="any" min="0" value="${esc(t.w)}">`}
  <input aria-label="Tier ${k+1} points" data-k="${k}" data-tf="p" type="number" step="1" min="0" value="${esc(t.p)}">`).join('')}
 $('tiers').addEventListener('input',e=>{const k=e.target.dataset.k,f=e.target.dataset.tf;if(k==null)return;game.tiers[+k][f]=f==='n'?e.target.value:parseFloat(e.target.value)||0;save()});
-let cloud=null,cloudReady=false,dirty=false,saveT;
+let saveT,sha=null,pushing=false,again=false;
 const saveSt=t=>{$('saveSt').textContent=t};
-function save(edit){try{localStorage.setItem(KEY,JSON.stringify(game))}catch(e){}$('code').value=JSON.stringify(game);$('gRounds').textContent=game.rounds.length;
- if(edit===false)return;dirty=true;try{localStorage.setItem(KEY+'-edited','1')}catch(e){}saveSt('Edited on this browser — Copy the code into game.json on GitHub to use it everywhere.');
- if(false){clearTimeout(saveT);saveSt('Saving…');saveT=setTimeout(()=>{cloud.set({game:JSON.stringify(game),at:Date.now()}).then(()=>saveSt('Saved to your Claude account — opens the same on any device.')).catch(()=>saveSt("Couldn't reach your account — saved on this device only for now."))},700)}}
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function guessRepo(){const h=location.hostname.match(/^([^.]+)\.github\.io$/i),p=location.pathname.split('/').filter(Boolean)[0];return h?(p&&!p.includes('.')?`${h[1]}/${p}`:`${h[1]}/${h[1]}.github.io`):''}
+const repo=()=>(LS.get('gh-repo')||guessRepo()).trim(),key=()=>LS.get('gh-key')||'';
+const api=p=>`https://api.github.com/repos/${repo()}/contents/${p}`;
+const b64e=str=>{const b=new TextEncoder().encode(str);let x='';b.forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
+const b64d=str=>new TextDecoder().decode(Uint8Array.from(atob(str.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function pull(){const h={Accept:'application/vnd.github+json'};if(key())h.Authorization='Bearer '+key();
+ const r=await fetch(api('game.json')+'?t='+Date.now(),{headers:h,cache:'no-store'});if(!r.ok)throw r.status;const j=await r.json();sha=j.sha;return JSON.parse(b64d(j.content))}
+async function push(){if(pushing){again=true;return}pushing=true;saveSt('Syncing to GitHub…');
+ try{for(let t=0;t<2;t++){const r=await fetch(api('game.json'),{method:'PUT',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+key()},body:JSON.stringify({message:'Update game from Altitude',content:b64e(JSON.stringify(game,null,1)),...(sha?{sha}:{})})});
+   if(r.ok){sha=(await r.json()).content.sha;LS.del(KEY+'-pending');saveSt('Synced to GitHub ✓ — every browser will open this version.');break}
+   if((r.status===409||r.status===422)&&t===0){try{await pull()}catch(e){}continue}
+   saveSt(r.status===401||r.status===403?"GitHub didn't accept the key — check it under Sync edits to GitHub.":r.status===404?'Repo not found — check the repo name under Sync edits to GitHub.':'Sync failed — saved on this browser, will retry on your next edit.');break}}
+ catch(e){saveSt('No connection — saved on this browser, will sync on your next edit.')}
+ pushing=false;if(again){again=false;push()}}
+function save(edit){LS.set(KEY,JSON.stringify(game));$('code').value=JSON.stringify(game);$('gRounds').textContent=game.rounds.length;
+ if(edit===false)return;LS.set(KEY+'-pending','1');
+ if(key()&&repo()){clearTimeout(saveT);saveSt('Syncing to GitHub…');saveT=setTimeout(push,900)}
+ else saveSt('Saved on this browser only. Add your GitHub key under Sync edits to GitHub to save it everywhere.')}
 
 /* ---------- Make ---------- */
 function renderMake(persist=true){
@@ -415,16 +437,18 @@ $('againBtn').onclick=startGame;
 function mode(m){const p=m==='play';$('playView').hidden=!p;$('makeView').hidden=p;$('tabPlay').setAttribute('aria-selected',p);$('tabMake').setAttribute('aria-selected',!p);if(p)startGame();else{clearInterval(st.tm);clearInterval(st.typ)}}
 $('tabMake').onclick=()=>mode('make');$('tabPlay').onclick=()=>mode('play');$('playNow').onclick=()=>mode('play');$('editBtn').onclick=()=>mode('make');
 renderMake(false);
-(async()=>{
- saveSt('Loading game.json…');
- let remote=null;try{const r=await fetch('game.json',{cache:'no-store'});if(r.ok)remote=await r.json()}catch(e){}
- if(!remote||!Array.isArray(remote.rounds)){saveSt('Saved on this browser only (game.json not found).');return}
- st.remote=JSON.stringify(remote);
- let local=null;try{local=localStorage.getItem(KEY)}catch(e){}
- if(local&&local!==st.remote&&localStorage.getItem(KEY+'-edited')==='1'){$('useRepo').hidden=false;saveSt('Using edits saved on this browser. To use them everywhere, Copy the code into game.json on GitHub.')}
- else{game=remote;fix();renderMake(false);try{localStorage.removeItem(KEY+'-edited')}catch(e){}saveSt('Loaded from game.json on GitHub.')}
+$('ghRepo').value=repo();$('ghKey').value=key()?'••••••••':'';
+$('ghSave').onclick=async()=>{const k=$('ghKey').value.trim();LS.set('gh-repo',$('ghRepo').value.trim());if(k&&!k.startsWith('••'))LS.set('gh-key',k);$('ghKey').value=key()?'••••••••':'';
+ try{await pull();push()}catch(e){saveSt(e===404?'Repo or game.json not found — check the repo name.':"Couldn't reach GitHub with that key — check it.")}};
+$('ghForget').onclick=()=>{LS.del('gh-key');$('ghKey').value='';saveSt('Key removed from this browser. It can still play the game.')};
+(async()=>{saveSt('Loading the latest game from GitHub…');
+ let remote=null;
+ if(repo()){try{remote=await pull()}catch(e){}}
+ if(!remote){try{const r=await fetch('game.json?t='+Date.now(),{cache:'no-store'});if(r.ok)remote=await r.json()}catch(e){}}
+ if(LS.get(KEY+'-pending')==='1'&&key()){saveSt('You have unsynced edits on this browser — syncing them now.');push();return}
+ if(remote&&Array.isArray(remote.rounds)){game=remote;fix();renderMake(false);LS.del(KEY+'-pending');saveSt(key()?'Loaded the latest from GitHub. Edits here sync automatically.':'Loaded the latest from GitHub. Add your key under Sync edits to GitHub to edit from here.')}
+ else saveSt("Couldn't reach GitHub — showing the copy saved on this browser.")
 })();
-$('useRepo').onclick=()=>{if(!st.remote)return;game=JSON.parse(st.remote);fix();renderMake(false);try{localStorage.setItem(KEY,st.remote);localStorage.removeItem(KEY+'-edited')}catch(e){}$('useRepo').hidden=true;saveSt('Loaded from game.json on GitHub.')};
 }
 </script>
 </body>
