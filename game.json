@@ -82,6 +82,1856 @@
    "answers": [],
    "type": "number",
    "recap": "I drove ~6,032 miles to and from Integral throughout 2026. And most importantly, that’s about: 184 parallel parks in UCity"
+  },
+  {
+   "type": "rarity",
+   "prompt": "Name something that Jared presented on this year?",
+   "target": 0,
+   "unit": "",
+   "script": "",
+   "recap": "",
+   "answers": [
+    {
+     "a": "Non-Conformances",
+     "v": 0,
+     "t": 0,
+     "alt": "Non Conformances, NC, NCs, Non Conformance"
+    },
+    {
+     "a": "Lab Observations",
+     "v": 0,
+     "t": 0,
+     "alt": "Lab Observations, LO, LOs"
+    },
+    {
+     "a": "Weekly MPA",
+     "v": 0,
+     "t": 0,
+     "alt": "MPA weekly"
+    },
+    {
+     "a": "MPA project review",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Sourdough",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Drinks for thirsty minds",
+     "v": 0,
+     "t": 4,
+     "alt": "DFTM"
+    },
+    {
+     "a": "EOY Presentation",
+     "v": 0,
+     "t": 0,
+     "alt": "EOY"
+    }
+   ]
+  },
+  {
+   "type": "rarity",
+   "prompt": "Name an Alani Nu Flavor",
+   "target": 0,
+   "unit": "",
+   "script": "",
+   "recap": "",
+   "answers": [
+    {
+     "a": "Cosmic Stardust",
+     "v": 0,
+     "t": 0,
+     "alt": ""
+    },
+    {
+     "a": "Cherry Slush",
+     "v": 0,
+     "t": 0,
+     "alt": ""
+    },
+    {
+     "a": "Pink Slush",
+     "v": 0,
+     "t": 0,
+     "alt": ""
+    },
+    {
+     "a": "Watermelon Wave",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Orange Kiss",
+     "v": 0,
+     "t": 0,
+     "alt": ""
+    },
+    {
+     "a": "Juicy Peach",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cotton Candy",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Hawaiian Shaved Ice",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Blue Slush",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cherry Twist",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Breezeberry",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Strawberry Sunrise",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Sherbet Swirl",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Dream Float",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Lime Slush",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Mimosa",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Kiwi Guava",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Witch's Brew",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Dreamsicle",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Tropsicle",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Ruby Apple",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Pumpkin Cream",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Voodoo Vanilla Elixir",
+     "v": 0,
+     "t": 4,
+     "alt": ""
+    },
+    {
+     "a": "Winter Wonderland",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "purple cotton candy",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "kimaide",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "type": "rarity",
+   "prompt": "Name a project/task Jared worked on in 2026",
+   "target": 0,
+   "unit": "",
+   "script": "",
+   "recap": "",
+   "answers": [
+    {
+     "a": "Reagent Making",
+     "v": 0,
+     "t": 0,
+     "alt": "Reagent, reagents"
+    },
+    {
+     "a": "Inventory",
+     "v": 0,
+     "t": 0,
+     "alt": "Stock"
+    },
+    {
+     "a": "Sample Intakes",
+     "v": 0,
+     "t": 0,
+     "alt": "Intake, samples, intake samples, sample, intakes"
+    },
+    {
+     "a": "DCRs and SOP management",
+     "v": 0,
+     "t": 1,
+     "alt": "SOPs, SOP, DCR, SOP management, DCRs"
+    },
+    {
+     "a": "Creating GPPs",
+     "v": 0,
+     "t": 1,
+     "alt": "GPPs, GPP, New SOP, New SOPs"
+    },
+    {
+     "a": "Workflows",
+     "v": 0,
+     "t": 1,
+     "alt": "Workflow, automation, automations"
+    },
+    {
+     "a": "Robot Calibrations",
+     "v": 0,
+     "t": 1,
+     "alt": "Robot cals, cals, cal, robot, robots"
+    },
+    {
+     "a": "iQue Shutdowns",
+     "v": 0,
+     "t": 1,
+     "alt": "iQue, iQue shutdown, shutdown, iQues"
+    },
+    {
+     "a": "Ordering/Purchasing",
+     "v": 0,
+     "t": 1,
+     "alt": "Ordering items, order, ordering, purchasing"
+    },
+    {
+     "a": "Changing CO2 Tanks",
+     "v": 0,
+     "t": 1,
+     "alt": "CO2, changing co2, changing tanks, tanks, co2 tanks"
+    },
+    {
+     "a": "Re-filling Liquid Nitrogen",
+     "v": 0,
+     "t": 2,
+     "alt": "LN2, liquid nitrogen"
+    },
+    {
+     "a": "New Sample Locations Board",
+     "v": 0,
+     "t": 2,
+     "alt": "Sample locations, location, locations board"
+    },
+    {
+     "a": "Spike Wells",
+     "v": 0,
+     "t": 2,
+     "alt": "Spike, wells, spike well"
+    },
+    {
+     "a": "Lab Tours",
+     "v": 0,
+     "t": 2,
+     "alt": "Lab tour"
+    },
+    {
+     "a": "Safety Onboarding",
+     "v": 0,
+     "t": 2,
+     "alt": "Onboarding, safety"
+    },
+    {
+     "a": "Monthly Batch Record Review for MPA",
+     "v": 0,
+     "t": 2,
+     "alt": "Batch record, QA review, records review, review, records"
+    },
+    {
+     "a": "Pipette Calibration",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "8th floor lab reorganizations",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Presenting in the MPA project review",
+     "v": 0,
+     "t": 2,
+     "alt": "Project review"
+    },
+    {
+     "a": "Drinks for thirsty minds",
+     "v": 0,
+     "t": 3,
+     "alt": "DFTM"
+    },
+    {
+     "a": "Varispan Calibrations",
+     "v": 0,
+     "t": 3,
+     "alt": "Varispan"
+    },
+    {
+     "a": "First Aid training",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Training",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Management of LM",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "LM reagent stability testing",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "type": "rarity",
+   "prompt": "Name something Jared ordered for MPA this year",
+   "target": 0,
+   "unit": "",
+   "script": "",
+   "recap": "",
+   "answers": [
+    {
+     "a": "Cryogenic Barcode Labels – 0.438″ Circles (White)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "P235 MDT Pipette Tips (Non-Filtered)(Non-Sterile)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "384-Well PP Microplates",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Gibco™ Poloxamer 188 Non-ionic Surfactant (100X)",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Pipette Filter Tips",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "SuperSignal ELISA Pico Chemiluminescent Substrate (250 mL ki",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Alexa Fluor® 647 AffiniPure™ F(ab')₂ Fragment Goat Anti-Huma",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Zombie Violet™ Fixable Viability Kit",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "CO2 Tanks",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "USB Printer Cable",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "VWR® Media/Storage Bottles with GL Screw Caps (1L)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Super broth dry media",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Westcott 8-Inch Scissors",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Mini Vortex Mixer (IN-MXMN001)",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Stainless Steel Lab Tweezers/Forceps",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Colored Masking Tape",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Azer LTS 200 µL Filter Tips",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "50mL Reagent Reservoir",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "1000 mL Filter System",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Decon™ Bacdown™ Hand Soap",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Axygen deep well plates",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Microtiter tape (supplier no. 9503130)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Formalex Green (1 gal)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Invitrogen™ Countess™ Cell Counting Chamber Slides",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Globe Scientific 50-Well Centrifuge Tube Rack",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "D-(+)-Glucose 1kg",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Alexa Fluor® 647 AffiniPure F(ab')₂ Fragment Goat Anti-Mouse",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Corning T225 Flasks",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Liquid Nitrogen (LN2) Measuring Stick",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Glycerol",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Brother TZe Laminated Tape",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Corning® large volume centrifuge tube",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Cryogenic Barcode Labels – 0.438″ Circles",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Removable Cryo-LazrTAG Labels",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "DyLight™ 405 AffiniPure® Goat Anti-Mouse IgG (H+L)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Plastic Spray Bottles",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "DMEM",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "50mL Bio-Reaction Tube - Bag",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "50 mL Reagent Reservoir",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Glycerol (1L)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cryogenic Color Dots – 0.44″ Circle #LT-11",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "DAPI and Hoechst Nucleic Acid Stains",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Axygen AxySeal Polyester Microplate Sealing Film",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "10mL Serological Stripettes",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cole-Parmer Reagent Reservoir",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Desktop Thermal Transfer Ribbons - Resin",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cryogenic Barcode Labels – 2.64″ x 0.276″",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Celltreat 50 ml bio reaction tubes (Bag",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Streptavidin",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "ScanSnap iX1600 Standard Edition (Black) / Refurbished",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Ham's F-12K (Kaighn's) Medium",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Corning LSE Mini Microcentrifuge",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "StorageWorks 160L Rolling Laundry Basket",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "VEVOR Stackable Shopping Baskets",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Bovine Serum Albumin 500G",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "10x10 grids (dividers) for cardboard freezer boxes",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Permanent Cryo Laser Labels",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "MorningRo Stainless Steel Dunnage Rack",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "0.5 mL Sterile Microcentrifuge Tubes",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Apple iPhone 7 - 32GB (Black)(Wi-Fi Only)",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Litoexpe Hex Dogging Keys",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Plasmid Buffer P2 (500 mL)",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "InVivoMAb human IgG1 Isotype Control (1mg)",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Cryo-Tags 3/8\" diameter",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cryo-Tags 1.5\" × 0.5\" and 3/8\" diam - White",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "HyClone™ PBS liquid",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Maxi Ice Pan with Lid",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Midi Ice Pan with Lid",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "StatLab™ Reagent Alcohol",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Ansell Kimtech™ Polaris™ Nitrile Exam Gloves (Small)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Ansell Kimtech™ Polaris™ Medium Nitrile Exam Gloves",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cardboard Freezer Boxes",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Amazon Basics Sheet Protectors",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Box Cutters",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Upright Freezer Drawer Racks",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Rubber Cover for 3-inch Platform (Vortex Genie)",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Apple iPhone 7 - 32GB (Gold)(Wi-Fi Only)",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "PBS +/+",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "pH-indicator strips pH 0 - 6.0",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Formaldehyde Test Strips",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Dextrose Monohydrate",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Cryo-LazrTAG Tube labels",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "CellStripper",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Rainin Pipet-Lite XLS+ Single-Channel Pipette",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cole-Parmer 81-Place Freezer Boxes",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "RecombiMAb human IgG1 (LALA-PG) isotype control",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "VWR-1500 Digital Bench Scale",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Rainin Pipette Trade-In L-200XLS+",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "RecombiMAb human IgG4 (S228P) isotype control",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "P235 MDT Sterile Filter Tip",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "CompactPrep Plasmid Midi Kit",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Propidium Iodide",
+     "v": 0,
+     "t": 4,
+     "alt": ""
+    },
+    {
+     "a": "Cryogenic Barcode Labels – 0.438″ Circles (Pink)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cryogenic Barcode Labels – 0.438″ Circles (Orange)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cryogenic Barcode Labels – 0.438″ Circles (Green Apple)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cryogenic Barcode Labels – 0.438″ Circles (Blue)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "17x100mm Culture Tubes with Caps",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Amphotericin B (50mL)",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Cryogenic Laser Labels",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "White",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Quantum™ Simply Cellular® anti-Mouse IgG - 1mL",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Upright Freezer Rack with Drawers",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "PIG HAZ-MAT Absorbent Pad (grey)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Eppendorf twin.tec PCR Plates 96-well",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "GeneMate 4-Way™ Flipper® Rack",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "150mL Storage Bottles",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Fluotics P30 PerkinElmer (Revvity) Compatible",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "P235 MDT Filter Tips",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Fisherbrand Chemically Resistant Markers",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Corning® 500 mL Trypsin EDTA 1X",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "96-Well Microtiter Microplates",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Stainless Steel Tweezers",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Superio 4.5 Qt Plastic Storage Containers with Lids",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Broom and Dustpan Set",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Scrub Cleaning Brushes",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Magnetic Ratcheting Screwdriver Bit Set",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Corning 500 mL Centrifuge Tubes",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "CellEvent™ Senescence Green Flow Cytometry Assay Kit",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Histidine Buffer (0.2 M",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Aqua-Clear Water Conditioner (100 mL)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "3M 822 Tape Pads - 4 x 6\"",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Alexa Fluor® 488 AffiniPure® F(ab')₂ Fragment Goat Anti-Huma",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Purified anti-human CD19 Antibody (100µg)",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Medline Disposable Underpads",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "LR44 Button Batteries",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Reclosable Bags",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Nunc 384-Well Nunclon Delta Flat-Bottom Plates",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Anti-alpha Tubulin antibody [EP1332Y] - Loading Control (100",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Puromycin Dihydrochloride",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Cryogenic Color Dots – 0.44″ Circle #LT-11 (Lavender)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Bleach",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cole-Parmer Sterile Pasteur Pipettes",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Trypan Blue Solution",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Anti-Fog Ice Wraparounds - Clear",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Cell Divider for Standard Tubes",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Thermo Nunc Maxisorp 384-Well Immuno Plates (White/Black)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Goat Anti-Mouse IgG(H+L)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cole-Parmer 80-Place Tube Racks",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "FreeStyle™ 293 Expression Medium 1L",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Corning 125 mL Erlenmeyer Flask",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "2 mL Aspirating Pipets",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Eppendorf™ Combitips Advanced™ Biopur™ Pipette Tips",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Hydrochloric Acid",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Polysorbate 80 - 100mL",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Human MMP-2 Antibody",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cryogenic Color Dots – 0.44″ Circle #LT-11A (Lavender)",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "C-Fold Paper Towels",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Opti-MEM™ I Reduced Serum Medium",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "TZE-231 Label Maker Tape",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Axygen™ Microplate Sealing Film and Tapes",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "VWR® General Purpose Laboratory Labeling Tape",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "32% Paraformaldehyde",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Alpitatug mAb",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "VWR® Screw Cap Microcentrifuge Tubes",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Helixyte Green dsDNA Quantifying Reagent (10 mL)",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Matrix™ 1.0mL ScrewTop Tubes",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Fisherbrand Disposable Inoculating Loops and Needles",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Cryogenic Barcode Labels - 0.438\" Circles #JTTA-22NOTC1-2YE",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "type": "rarity",
+   "prompt": "Name a Roman Emperor",
+   "target": 0,
+   "unit": "",
+   "script": "",
+   "recap": "",
+   "answers": [
+    {
+     "a": "Augustus",
+     "v": 0,
+     "t": 0,
+     "alt": ""
+    },
+    {
+     "a": "Nero",
+     "v": 0,
+     "t": 0,
+     "alt": ""
+    },
+    {
+     "a": "Caligula",
+     "v": 0,
+     "t": 0,
+     "alt": ""
+    },
+    {
+     "a": "Marcus Aurelius",
+     "v": 0,
+     "t": 0,
+     "alt": ""
+    },
+    {
+     "a": "Constantine",
+     "v": 0,
+     "t": 0,
+     "alt": ""
+    },
+    {
+     "a": "Commodus",
+     "v": 0,
+     "t": 0,
+     "alt": ""
+    },
+    {
+     "a": "Hadrian",
+     "v": 0,
+     "t": 0,
+     "alt": ""
+    },
+    {
+     "a": "Tiberius",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Claudius",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Trajan",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Diocletian",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Vespasian",
+     "v": 0,
+     "t": 1,
+     "alt": ""
+    },
+    {
+     "a": "Titus",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Domitian",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Nerva",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Antoninus Pius",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Septimius Severus",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Caracalla",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Elagabalus",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Aurelian",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Galba",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Otho",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Vitellius",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Theodosius",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Romulus Augustulus",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Julian",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Valerian",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Maximinus Thrax",
+     "v": 0,
+     "t": 2,
+     "alt": ""
+    },
+    {
+     "a": "Lucius Verus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Pertinax",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Didius Julianus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Geta",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Macrinus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Severus Alexander",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Gordian I",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Gordian II",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Gordian III",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Philip the Arab",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Decius",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Gallienus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Claudius Gothicus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Probus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Carus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Maximian",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Galerius",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Constantius Chlorus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Licinius",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Constantine II",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Constans",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Constantius II",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Jovian",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Valentinian I",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Valens",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Gratian",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Honorius",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Arcadius",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Theodosius II",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Valentinian III",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Diadumenian",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Pupienus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Balbinus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Philip II",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Herennius Etruscus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Hostilian",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Trebonianus Gallus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Aemilianus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Saloninus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Tacitus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Florian",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Numerian",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Carinus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Severus II",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Maximinus Daia",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Valentinian II",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Petronius Maximus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Avitus",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Majorian",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Anthemius",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Olybrius",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Julius Nepos",
+     "v": 0,
+     "t": 3,
+     "alt": ""
+    },
+    {
+     "a": "Quintillus",
+     "v": 0,
+     "t": 4,
+     "alt": ""
+    },
+    {
+     "a": "Volusianus",
+     "v": 0,
+     "t": 4,
+     "alt": ""
+    },
+    {
+     "a": "Libius Severus",
+     "v": 0,
+     "t": 4,
+     "alt": ""
+    },
+    {
+     "a": "Glycerius",
+     "v": 0,
+     "t": 4,
+     "alt": ""
+    }
+   ]
   }
  ],
  "tiers": [
