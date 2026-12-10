@@ -43,15 +43,6 @@
    "type": "answer"
   },
   {
-   "prompt": "How many robot calibration steps (X,Y, and Z Axis) were performed by Jared this year? ",
-   "target": 2609,
-   "unit": "Steps",
-   "script": "",
-   "recap": "The real question: how many times did Frank have to grease the robot parts? ",
-   "answers": [],
-   "type": "number"
-  },
-  {
    "prompt": "Name a project or task Jared worked on in 2026?",
    "target": 100,
    "unit": "",
@@ -64,6 +55,15 @@
     }
    ],
    "type": "rarity"
+  },
+  {
+   "prompt": "How many robot calibration steps (X,Y, and Z Axis) were performed by Jared this year? ",
+   "target": 2609,
+   "unit": "Steps",
+   "script": "",
+   "recap": "The real question: how many times did Frank have to grease the robot parts? ",
+   "answers": [],
+   "type": "number"
   },
   {
    "prompt": "How many automations did all of Jared’s boards use in October? ",
