@@ -90,7 +90,7 @@ body.playing .qcard.revealed .meta{display:none}
 <style>
 .play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch}
 .skybox{position:relative;border-radius:24px;overflow:hidden;min-height:540px;background:linear-gradient(to top,var(--sky2),var(--sky))}
-.space{position:absolute;inset:0;background:linear-gradient(#1b2f78,#2f56b8 50%,transparent);opacity:0;transition:opacity 1.4s;z-index:0}
+.space{position:absolute;inset:0;background:linear-gradient(#141a33,#2b3656 45%,rgba(120,132,160,.55) 80%,rgba(200,208,222,.25));opacity:0;transition:opacity 1.4s;z-index:0}
 .world{position:absolute;left:0;right:0;bottom:0;z-index:1;transition:transform 1.4s cubic-bezier(.2,.8,.2,1);z-index:0}
 .world>*{position:absolute;left:0;right:0}
 .cloud{left:100%;right:auto;aspect-ratio:4.4/1;height:auto;border-radius:999px;background:#fff;opacity:.9;animation:drift linear infinite}
@@ -109,8 +109,15 @@ body.playing .qcard.revealed .meta{display:none}
 .blimp{width:170px;left:100%;right:auto!important;animation:drift 70s linear infinite -38s}
 .balloon{width:54px;left:100%;right:auto!important;animation:drift 55s linear infinite -30s}.balloon.b2{width:44px;animation:drift 64s linear infinite -10s}
 @keyframes float{50%{transform:translateY(-10px)}}
-.heli{width:96px;left:100%;right:auto!important;animation:drift 26s linear infinite -20s}.heli .rotor{animation:rot .15s linear infinite;transform-origin:60px 8px}@keyframes rot{50%{transform:scaleX(.2)}}@keyframes heli{0%,100%{transform:translateX(0)}50%{transform:translateX(18vw)}}
-.bank{height:90px}.bank i{position:absolute;bottom:0;height:70px;border-radius:999px;background:#fff;opacity:.92}.bank i::before,.bank i::after{content:"";position:absolute;bottom:30%;aspect-ratio:1;border-radius:50%;background:inherit}.bank i::before{left:12%;width:40%}.bank i::after{left:48%;width:30%}
+.heli{width:96px;left:100%;right:auto!important;animation:drift 26s linear infinite -20s}.heli{transform:scaleX(-1)}.heli .rotor{animation:rot .15s linear infinite;transform-origin:60px 8px}@keyframes rot{50%{transform:scaleX(.2)}}@keyframes heli{0%,100%{transform:translateX(0)}50%{transform:translateX(18vw)}}
+.layer{height:190px;width:100%;filter:drop-shadow(0 6px 10px rgba(11,27,51,.08))}
+.layerfade{background:linear-gradient(#e9f1fb 0,#e9f1fb 2px,rgba(255,255,255,.45) 35%,rgba(255,255,255,0))}
+.wx{overflow:hidden;pointer-events:none}.wx i{position:absolute;top:-6%;display:block}
+.rain i{width:1.5px;height:18px;border-radius:2px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.75));animation:fall linear infinite}
+.snow i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9;animation:fall linear infinite,sway2 3s ease-in-out infinite alternate}
+@keyframes fall{to{top:104%}}@keyframes sway2{to{transform:translateX(18px)}}
+.aurora{opacity:.55;background:radial-gradient(60% 40% at 30% 60%,rgba(46,230,170,.55),transparent 70%),radial-gradient(50% 35% at 65% 45%,rgba(120,140,255,.45),transparent 70%),radial-gradient(40% 30% at 85% 65%,rgba(46,230,170,.35),transparent 70%);filter:blur(18px);animation:aur 9s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translateX(-6vw) skewX(-8deg);opacity:.8}}
 .birds{width:100%!important;height:30px}
 #airport,#skyline{translate:calc(var(--gx,0) * 1vw) 0;transition:translate 3.2s cubic-bezier(.45,.05,.3,1)}
 .skybox.climb .rwy{animation:roll .35s linear infinite}.skybox.climb .taxi{animation:roll2 .5s linear infinite}.skybox.climb .rlights{animation:roll3 .35s linear infinite}
@@ -146,6 +153,9 @@ body.playing #skyline{left:max(1vw,calc(26vw - 30vh))!important;transform:none}
       <div class="skybox" id="sky" role="img" aria-label="Plane altitude">
         <div class="space" id="space"></div>
         <div class="world" id="world" aria-hidden="true">
+          <div class="wx rain" data-ft="3900" data-h="3300"></div>
+          <div class="wx snow" data-ft="9200" data-h="6500"></div>
+          <div class="aurora" data-ft="32500" data-h="5500"></div>
           <div class="starsW" data-ft="28500" data-h="12000"></div>
           <div class="fact" data-ft="37100"><span>37,100 ft · Highest bird ever recorded, a Rüppell's vulture</span></div>
           <svg class="vulture" data-ft="36700" viewBox="0 0 80 30" aria-hidden="true"><path d="M2 16q18-14 34-2q4-4 8 0q16-12 34 2q-18-4-30 6h-16q-12-10-30-6z" fill="#3b3226"/><circle cx="40" cy="12" r="3" fill="#e8dcc8"/></svg>
@@ -171,9 +181,10 @@ body.playing #skyline{left:max(1vw,calc(26vw - 30vh))!important;transform:none}
           <svg class="diver" data-ft="11800" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#1f3f7a" stroke-width="4" stroke-linecap="round"><circle cx="30" cy="14" r="6" fill="#ff7a1a" stroke="none"/><path d="M30 20v18M30 26l-16-8M30 26l16-8M30 38l-12 14M30 38l12 14"/></g></svg>
           <div class="cloud" data-ft="10800" style="width:180px;animation-duration:34s;animation-delay:-8s;opacity:0.9"></div>
           <div class="fact" data-ft="10000"><span>10,000 ft</span></div>
-          <div class="bank" data-ft="7600"><i style="left:-4%;width:260px"></i><i style="left:14%;width:320px"></i><i style="left:36%;width:280px"></i><i style="left:56%;width:340px"></i><i style="left:78%;width:300px"></i><i style="left:94%;width:240px"></i></div>
+          <svg class="layer" data-ft="7300" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140V64c40-30 90-30 120 0 20-38 80-46 110-8 26-30 76-30 100 4 34-40 100-40 130-2 22-26 64-28 88 2 30-36 96-38 124-2 24-28 70-26 92 4 32-38 92-40 120-4 22-24 60-22 82 6 26-30 74-30 96-2 30-26 72-20 88 10 16-10 38-10 50 2v78z" fill="#fff"/><path d="M0 140V100c200 18 400 22 600 10s400-14 600 6v24z" fill="#e9f1fb"/></svg>
+          <div class="layerfade" data-ft="6000" data-h="1300"></div>
           <div class="cloud" data-ft="8600" style="width:150px;animation-duration:32s;animation-delay:-12s;opacity:0.85"></div>
-          <svg class="blimp" data-ft="5200" viewBox="0 0 200 80" aria-hidden="true"><ellipse cx="96" cy="34" rx="86" ry="28" fill="#eef3fb"/><path d="M10 34c0-15 38-28 86-28" stroke="#c9d6e6" stroke-width="4" fill="none"/><path d="M176 18l20-14v60l-20-14z" fill="#ff7a1a"/><rect x="80" y="60" width="34" height="12" rx="4" fill="#1f3f7a"/><text x="96" y="44" text-anchor="middle" font-family="Rubik,Inter,Arial,sans-serif" font-weight="800" font-size="26" fill="#1f3f7a" letter-spacing="2">INTG</text></svg>
+          <svg class="blimp" data-ft="5200" viewBox="0 0 200 80" aria-hidden="true"><ellipse cx="96" cy="34" rx="86" ry="28" fill="#2f6fd6"/><path d="M14 30c6-14 40-24 82-24" stroke="#6aa3f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M176 18l20-14v60l-20-14z" fill="#1f4fa3"/><rect x="80" y="60" width="34" height="12" rx="4" fill="#1f3f7a"/><text x="96" y="44" text-anchor="middle" font-family="Rubik,Inter,Arial,sans-serif" font-weight="800" font-size="28" fill="#fff" letter-spacing="3">MPA</text></svg>
           <div class="cloud" data-ft="4500" style="width:170px;animation-duration:36s;animation-delay:-20s;opacity:0.9"></div>
           <div class="fact" data-ft="3213"><span>3,213 ft · Mt. Davis, highest point in Pennsylvania</span></div>
           <svg class="balloon" data-ft="2600" viewBox="0 0 60 90" aria-hidden="true"><path d="M30 2C14 2 4 14 4 28c0 16 14 30 22 40h8c8-10 22-24 22-40C56 14 46 2 30 2z" fill="#ff7a1a"/><path d="M30 2c-7 0-11 12-11 26 0 16 5 30 7 40h8c2-10 7-24 7-40 0-14-4-26-11-26z" fill="#ffd23f"/><path d="M26 68l-2 10M34 68l2 10" stroke="#5a6478" stroke-width="2"/><rect x="22" y="78" width="16" height="10" rx="2" fill="#8a5a2b"/></svg>
@@ -344,7 +355,7 @@ textarea{min-height:90px;font:12px/1.4 ui-monospace,monospace}
 .alist{border-radius:14px;background:var(--card);padding:12px 14px;animation:rise .5s ease both 1.3s}
 .alist ol{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:2px}
 .alist li{display:grid;grid-template-columns:minmax(0,1fr) auto 48px;gap:10px;align-items:center;padding:7px 8px;border-radius:8px;font-size:15px}
-.alist li:nth-child(odd){background:var(--soft)}.alist li.you{outline:2px solid var(--acc);background:light-dark(#fff1e6,#3a2510)}
+.alist li:nth-child(odd){background:var(--soft)}.alist li.you{box-shadow:inset 0 0 0 2px var(--acc);background:light-dark(#fff1e6,#3a2510)}
 .alist em{font-style:normal;color:var(--mut);white-space:nowrap;font-size:14px}.alist b{text-align:right;font-variant-numeric:tabular-nums}.star{color:var(--acc);font-style:normal}
 .rt{border-radius:999px;padding:1px 9px;font-weight:600}.rt.r0{background:light-dark(#e6edf6,#23324f)}.rt.r1{background:light-dark(#dcefe6,#1d3d33)}.rt.r2{background:light-dark(#dde6ff,#22305e)}.rt.r3{background:light-dark(#efe0ff,#3a2660)}.rt.r4{background:light-dark(#ffe6cc,#4a2a0a);color:light-dark(#8a3c00,#ffc58f)}
 .recap{border-radius:14px;background:var(--card);padding:14px 16px;animation:rise .5s ease both 1.5s}.recap p{margin:4px 0 0;font-size:17px;line-height:1.5}
@@ -579,7 +590,7 @@ const altY=f=>W.g+Math.max(0,f)*W.k;
 function view(f,dur,ease,lock){const y=altY(f),c=lock&&W.c!=null?W.c:Math.max(0,Math.min(y-W.box*.42,W.H-W.box));W.c=c;const tr=dur+'ms '+(ease||'cubic-bezier(.2,.8,.2,1)');
  $('world').style.transition='transform '+tr;$('plane').style.transition='bottom '+tr;
  $('world').style.transform=`translateY(${c}px)`;$('plane').style.bottom=(y-c)+'px';
- const pct=Math.min(1,f/38000);$('space').style.opacity=Math.max(0,(pct-.6)*1.3);$('plane').classList.toggle('flying',f>0)}
+ const pct=Math.min(1,f/38000);$('space').style.opacity=Math.min(.9,Math.max(0,(pct-.2)*1.15));$('plane').classList.toggle('flying',f>0)}
 function setAlt(climb){$('plane').classList.remove('sinking');const gain=st.gain||0;if(climb&&gain>0){const gp=$('gainpop');gp.textContent='+'+fmt(Math.round(gain/10)*10)+' ft';requestAnimationFrame(()=>{gp.style.left=getComputedStyle($('plane')).left;gp.style.bottom=(parseFloat($('plane').style.bottom)+$('plane').offsetHeight+10)+'px';gp.classList.remove('go');gp.offsetWidth;gp.classList.add('go')});const h=document.querySelector('.hud .alt2');h.classList.remove('bump');h.offsetWidth;h.classList.add('bump')}const to=Math.max(0,st.ft+gain),sky=$('sky');st.gain=0;
  if(climb&&gain>0){sky.classList.add('climb');clearTimeout(st.ct);st.ct=setTimeout(()=>sky.classList.remove('climb'),3200);st.gx=Math.max(-60,(st.gx||0)-Math.min(22,6+gain/900));$('world').style.setProperty('--gx',st.gx)}
  countTo($('altNum'),shownFt,Math.round(to/10)*10,3200,'',0);shownFt=to;st.ft=to;view(to,3200,climb?'cubic-bezier(.45,.05,.3,1)':null);return Math.round(to/10)*10}
@@ -649,6 +660,7 @@ function finish(){$('qcard').hidden=true;st.i=game.rounds.length;dots();const f=
  const max=game.rounds.length*top(),ft=Math.round(st.ft/10)*10;
  $('fTitle').textContent=game.title||'Your flight';countTo($('fAlt'),0,ft,1600,'',0);$('fPts').textContent=`${st.pts} of ${max} points`;
  $('fList').innerHTML=st.log.map((l,k)=>`<li style="--d:${.3+k*.15}s"><b>${esc(l.a)}</b><span>${esc(l.g)}</span><b>+${l.p}</b></li>`).join('')}
+document.querySelectorAll('.wx').forEach(z=>{const snow=z.classList.contains('snow'),n=snow?150:70;z.innerHTML=Array.from({length:n},()=>{const d=snow?(6+Math.random()*6):(0.9+Math.random()*0.7),sz=snow?(3+Math.random()*5):0;return`<i style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${d.toFixed(2)}s${snow?','+(2+Math.random()*2).toFixed(2)+'s':''};animation-delay:-${(Math.random()*d).toFixed(2)}s${snow?`;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px`:''}"></i>`}).join('')});
 $('againBtn').onclick=intro;$('hudExit').onclick=()=>mode('make');new MutationObserver(()=>{$('hudAlt').textContent=$('altNum').textContent}).observe($('altNum'),{childList:true,characterData:true,subtree:true});$('startBtn').onclick=startGame;
 
 function mode(m){const p=m==='play';document.body.classList.toggle('playing',p);$('playView').hidden=!p;$('makeView').hidden=p;$('tabPlay').setAttribute('aria-selected',p);$('tabMake').setAttribute('aria-selected',!p);if(p)intro();else{clearInterval(st.tm);clearInterval(st.typ)}}
