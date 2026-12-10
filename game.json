@@ -104,15 +104,6 @@
    "type": "number"
   },
   {
-   "prompt": "How many automations did all of Jared’s boards use in October? ",
-   "target": 8636,
-   "unit": "automations",
-   "script": "",
-   "recap": "While this number looks high, it was only 3.45% used of the total action allotment for the month",
-   "answers": [],
-   "type": "number"
-  },
-  {
    "type": "rarity",
    "prompt": "Name a project/task Jared worked on in 2026",
    "target": 0,
@@ -271,6 +262,15 @@
      "alt": ""
     }
    ]
+  },
+  {
+   "prompt": "How many automations did all of Jared’s boards use in October? ",
+   "target": 8636,
+   "unit": "automations",
+   "script": "",
+   "recap": "While this number looks high, it was only 3.45% used of the total action allotment for the month",
+   "answers": [],
+   "type": "number"
   },
   {
    "prompt": "How long in miles is I76 through Pennsylvania?",
