@@ -113,15 +113,6 @@
    "type": "number"
   },
   {
-   "prompt": "How long in miles is I76 through Pennsylvania?",
-   "target": 350.97,
-   "unit": "Miles",
-   "script": "",
-   "answers": [],
-   "type": "number",
-   "recap": "I drove ~6,032 miles to and from Integral throughout 2026. And most importantly, that’s about: 184 parallel parks in UCity"
-  },
-  {
    "type": "rarity",
    "prompt": "Name a project/task Jared worked on in 2026",
    "target": 0,
@@ -280,6 +271,15 @@
      "alt": ""
     }
    ]
+  },
+  {
+   "prompt": "How long in miles is I76 through Pennsylvania?",
+   "target": 350.97,
+   "unit": "Miles",
+   "script": "",
+   "answers": [],
+   "type": "number",
+   "recap": "I drove ~6,032 miles to and from Integral throughout 2026. And most importantly, that’s about: 184 parallel parks in UCity"
   },
   {
    "type": "rarity",
