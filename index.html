@@ -45,17 +45,17 @@ label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-
 .fhigh{list-style:none;margin:0;padding:0;display:grid;gap:8px}.final .fhigh li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.4;animation:rise .45s ease both;animation-delay:var(--d)}
 .final .fhigh li span{font-size:16px;color:var(--ink);white-space:normal;font-weight:500}.fhigh li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1200' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:1px}
 .cele{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
-.cele-t{position:absolute;left:26%;top:22%;transform:translateX(-50%);font:900 clamp(40px,6vw,84px)/1 Rubik,Inter,sans-serif;letter-spacing:.02em;white-space:nowrap;color:#fff;-webkit-text-stroke:3px rgba(11,27,51,.25);opacity:0}
-.cele-t.go{animation:celeIn 2.2s cubic-bezier(.2,1.4,.4,1) forwards}
-@keyframes celeIn{0%{opacity:0;transform:translateX(-50%) scale(.2) rotate(-12deg)}18%{opacity:1;transform:translateX(-50%) scale(1.18) rotate(3deg)}30%{transform:translateX(-50%) scale(.96) rotate(-2deg)}42%{transform:translateX(-50%) scale(1.04) rotate(0)}75%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-60px) scale(1.06)}}
-.cele-t.c0{color:#4ade80;text-shadow:0 0 30px rgba(74,222,128,.8),0 6px 0 #15803d}.cele-t.c1{color:#bef264;text-shadow:0 0 26px rgba(190,242,100,.7),0 6px 0 #4d7c0f}.cele-t.c2{color:#fde047;text-shadow:0 0 24px rgba(253,224,71,.7),0 6px 0 #a16207}
-.cele i{position:absolute;width:10px;height:14px;border-radius:2px;opacity:0;animation:conf 1.9s cubic-bezier(.15,.6,.4,1) forwards}
+.cele-t{position:absolute;left:26%;top:22%;transform:translateX(-50%);font:800 clamp(28px,3.4vw,48px)/1 Rubik,Inter,sans-serif;letter-spacing:.01em;white-space:nowrap;color:#fff;opacity:0}
+.cele-t.go{animation:celeIn 1.9s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes celeIn{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.7)}18%{opacity:1;transform:translateX(-50%) scale(1.06)}30%{transform:translateX(-50%) scale(1)}75%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-36px) scale(1)}}
+.cele-t.c0{color:#fff;text-shadow:0 2px 0 #15803d,0 0 14px rgba(34,197,94,.55)}.cele-t.c1{color:#fff;text-shadow:0 2px 0 #4d7c0f,0 0 12px rgba(163,217,59,.5)}.cele-t.c2{color:#fff;text-shadow:0 2px 0 #a16207,0 0 12px rgba(250,204,21,.5)}
+.cele i{position:absolute;width:7px;height:10px;border-radius:2px;opacity:0;animation:conf 1.9s cubic-bezier(.15,.6,.4,1) forwards}
 @keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 260px)) rotate(var(--rot))}}
-.ring2{position:absolute;width:40px;height:40px;border-radius:50%;border:5px solid #fff;opacity:0;transform:translate(-50%,50%)}
-.ring2.go{animation:shock 1s ease-out forwards}@keyframes shock{0%{opacity:.95;width:40px;height:40px}100%{opacity:0;width:520px;height:520px;border-width:1px}}
+.ring2{position:absolute;width:40px;height:40px;border-radius:50%;border:3px solid #fff;opacity:0;transform:translate(-50%,50%)}
+.ring2.go{animation:shock 1s ease-out forwards}@keyframes shock{0%{opacity:.6;width:40px;height:40px}100%{opacity:0;width:300px;height:300px;border-width:1px}}
 .skybox.shake{animation:shake .55s ease}@keyframes shake{15%{transform:translate(-8px,4px)}30%{transform:translate(7px,-5px)}45%{transform:translate(-5px,3px)}60%{transform:translate(4px,-2px)}80%{transform:translate(-2px,1px)}}
 .flash{position:absolute;inset:0;z-index:5;background:radial-gradient(circle at 26% 50%,rgba(255,255,255,.85),rgba(255,255,255,0) 60%);opacity:0;pointer-events:none}.flash.go{animation:flash .7s ease-out}@keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
-.reveal .badge.big{font-size:18px;padding:6px 16px;animation:popBig .7s cubic-bezier(.2,1.8,.4,1) both .9s}@keyframes popBig{0%{opacity:0;transform:scale(.3)}60%{transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+.reveal .badge.big{font-size:16px;animation:popBig .6s cubic-bezier(.2,1.5,.4,1) both .9s}@keyframes popBig{0%{opacity:0;transform:scale(.5)}60%{transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
 .hud{display:none}
 .qcard.revealed #qTargetRow,.qcard.revealed #ansForm{display:none}.qcard.revealed #qPrompt{font-size:clamp(18px,2vw,22px)!important;color:var(--mut)}
 @media(min-width:761px){
@@ -261,7 +261,7 @@ body.playing #skyline{left:max(1vw,calc(26vw - 30vh))!important;transform:none}
         <div class="speed" id="speed" aria-hidden="true"><i style="left:6%;animation-delay:-0.1s;height:90px"></i><i style="left:14%;animation-delay:-0.5s;height:60px"></i><i style="left:22%;animation-delay:-0.25s;height:120px"></i><i style="left:31%;animation-delay:-0.7s;height:70px"></i><i style="left:39%;animation-delay:-0.35s;height:100px"></i><i style="left:47%;animation-delay:-0.6s;height:80px"></i><i style="left:9%;animation-delay:-0.85s;height:70px"></i><i style="left:27%;animation-delay:-0.95s;height:110px"></i><i style="left:43%;animation-delay:-0.15s;height:60px"></i></div>
         <div class="gainpop" id="gainpop" aria-hidden="true"></div>
         <div class="flash" id="celeF" aria-hidden="true"></div>
-        <div class="cele" id="cele" aria-hidden="true"><div class="ring2" id="celeR"></div><div class="cele-t" id="celeT"></div></div>
+        <div class="cele" id="cele" aria-hidden="true"><div class="ring2" id="celeR"></div></div>
         <div class="alt"><b id="altNum">0</b><span>feet</span></div>
         <div class="hud" id="hud"><span class="hr" id="hudRound">Ready</span><div class="segs" id="segs"></div><span class="alt2"><span id="hudAlt">0</span><small>ft</small></span><button id="hudExit" type="button" aria-label="Edit game" title="Edit game"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>
       </div>
@@ -340,7 +340,7 @@ body.playing #skyline{left:max(1vw,calc(26vw - 30vh))!important;transform:none}
         <p class="note">Flight complete</p>
         <h2 id="fTitle" style="font-size:clamp(32px,5vw,48px)"></h2>
         <div class="target"><b id="fAlt">0</b><span>feet</span></div>
-        <p id="fPts" style="margin:0;font-weight:600"></p>
+        <p id="fPts" hidden></p>
         <p id="fMsg" class="fmsg" hidden></p>
         <ul id="fHigh" class="fhigh" hidden></ul>
         <div id="fRes" hidden><span class="lbl" style="margin:6px 0">Round results</span><ol id="fList"></ol></div>
@@ -382,7 +382,7 @@ textarea{min-height:90px;font:12px/1.4 ui-monospace,monospace}
 @media(max-width:600px){.ahead.rar,.ans.rar{grid-template-columns:minmax(0,1fr) 110px 40px}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>div:first-child{grid-column:1/-1}.ahead,.ans{grid-template-columns:minmax(0,1fr) 88px 40px}.alts{display:none}}
 </style>
   <section id="makeView">
-    <p class="ver">GitHub version · v1.15 · updated Dec 10, 2026</p>
+    <p class="ver">GitHub version · v1.18 · updated Dec 10, 2026</p>
     <div class="make">
       <div style="display:flex;flex-direction:column;gap:16px">
         <div class="panel">
@@ -673,17 +673,17 @@ function submit(){if(st.done)return;st.done=true;clearInterval(st.tm);clearInter
  $('nl').innerHTML=`<div class="track" style="background:linear-gradient(90deg,${stops.join(',')})"></div><div class="mk t" style="left:${pos(T)}%"><span>${num?'Answer':'Target'} ${esc(fmt(T))}</span></div>`+(a?`<div class="mk y" id="ymk" style="left:${pos(T)}%"><span>You ${esc(fmt(a.v))}</span></div>`:'');
  $('reveal').classList.add('on');$('qcard').classList.add('revealed');setTimeout(()=>{const q=$('qcard');if(q.scrollHeight>q.clientHeight+4)q.scrollTo({top:Math.max(0,$('qPrompt').offsetTop-16),behavior:'smooth'})},350);$('rRecapT').textContent=r.recap||'';$('rRecap').hidden=!(r.recap||'').trim();
  if(a)requestAnimationFrame(()=>requestAnimationFrame(()=>{$('ymk').style.left=pos(a.v)+'%'}));
- $('burst').innerHTML=g.p>=top()*.8?Array.from({length:18},(_,k)=>{const ang=k/18*6.283,d=90+Math.random()*70,c=['#ff7a1a','#3d8bfd','#ffd23f','#2ec4a6'][k%4];return`<i style="background:${c};--dx:${Math.cos(ang)*d}px;--dy:${Math.sin(ang)*d}px"></i>`}).join(''):'';
+
  dots();$('rGrade').classList.toggle('big',g.p>=top()*.6);setTimeout(()=>{setAlt(true);celebrate(g)},900)}
 function celebrate(g){const T=top(),best=g.k===0||g.r===4,good=g.p>=T*.6;if(!good)return;
  const sky=$('sky'),c=$('cele'),pl=$('plane'),px=pl.offsetLeft+pl.offsetWidth/2,py=sky.clientHeight-(parseFloat(pl.style.bottom)||0)-pl.offsetHeight/2;
- const t=$('celeT');t.textContent=(g.g||'').replace(/!$/,'').toUpperCase()+'!';t.className='cele-t '+(best?'c0':g.p>=T*.8?'c1':'c2');t.style.left=px+'px';void t.offsetWidth;t.classList.add('go');
- const r=$('celeR');r.style.left=px+'px';r.style.bottom=(sky.clientHeight-py)+'px';r.classList.remove('go');void r.offsetWidth;r.classList.add('go');
- const fl=$('celeF');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
- const n=best?90:55,cols=['#ff7a1a','#22c55e','#3d8bfd','#ffd23f','#f472b6','#ffffff'];
+ 
+ if(best){const r=$('celeR');r.style.left=px+'px';r.style.bottom=(sky.clientHeight-py)+'px';r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}
+ 
+ const n=best?34:20,cols=['#ff7a1a','#22c55e','#3d8bfd','#ffd23f','#f472b6','#ffffff'];
  c.querySelectorAll('i').forEach(x=>x.remove());
- for(let k=0;k<n;k++){const i=document.createElement('i'),a=Math.random()*Math.PI*2,d=120+Math.random()*(best?420:300);i.style.left=px+'px';i.style.top=py+'px';i.style.background=cols[k%cols.length];i.style.setProperty('--dx',Math.cos(a)*d+'px');i.style.setProperty('--dy',Math.sin(a)*d*.8-120+'px');i.style.setProperty('--rot',(Math.random()*900-450)+'deg');i.style.animationDelay=(Math.random()*.15)+'s';if(k%3===0){i.style.width='8px';i.style.height='8px';i.style.borderRadius='50%'}c.appendChild(i)}
- if(best){sky.classList.remove('shake');void sky.offsetWidth;sky.classList.add('shake')}
+ for(let k=0;k<n;k++){const i=document.createElement('i'),a=Math.random()*Math.PI*2,d=80+Math.random()*(best?220:160);i.style.left=px+'px';i.style.top=py+'px';i.style.background=cols[k%cols.length];i.style.setProperty('--dx',Math.cos(a)*d+'px');i.style.setProperty('--dy',Math.sin(a)*d*.7-60+'px');i.style.setProperty('--rot',(Math.random()*900-450)+'deg');i.style.animationDelay=(Math.random()*.15)+'s';if(k%3===0){i.style.width='8px';i.style.height='8px';i.style.borderRadius='50%'}c.appendChild(i)}
+ 
  setTimeout(()=>c.querySelectorAll('i').forEach(x=>x.remove()),2600)}
 $('ansForm').onsubmit=e=>{e.preventDefault();submit()};
 function renderAList(r,a){const box=$('rList'),T=+r.target,u=r.unit?' '+r.unit:'';const list=r.answers.filter(x=>String(x.a).trim());
