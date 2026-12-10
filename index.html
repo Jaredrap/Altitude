@@ -29,9 +29,9 @@ label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-
 .wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px)}
 
 /* full-screen flight mode (desktop) */
-.speed{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s}.skybox.climb .speed{opacity:1}
-.speed i{position:absolute;top:-130px;width:2px;border-radius:2px;background:linear-gradient(transparent,rgba(255,255,255,.85));animation:streak .6s linear infinite}
-@keyframes streak{to{transform:translateY(calc(100vh + 160px))}}
+.speed{position:absolute;inset:-30%;z-index:2;pointer-events:none;opacity:0;transition:opacity .5s;transform:rotate(24deg)}.skybox.climb .speed{opacity:1}
+.speed i{position:absolute;top:-130px;width:2px;border-radius:2px;background:linear-gradient(transparent,rgba(255,255,255,.85));animation:streak .9s linear infinite}
+@keyframes streak{to{transform:translateY(calc(160vh + 160px))}}
 .gainpop{position:absolute;z-index:4;left:26%;transform:translateX(-50%);font:800 22px Rubik,Inter,sans-serif;color:#fff;text-shadow:0 2px 8px rgba(11,27,51,.45);pointer-events:none;opacity:0;white-space:nowrap}
 .gainpop.go{animation:gainup 1.8s ease-out forwards}@keyframes gainup{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
 .hud .alt2.bump{animation:bump .5s ease}@keyframes bump{40%{transform:scale(1.18)}}
@@ -103,16 +103,19 @@ body.playing .qcard.revealed .meta{display:none}
 .moon{left:auto!important;right:22%!important;width:44px;height:44px;border-radius:50%;background:#f4f1de;box-shadow:0 0 30px #f4f1de}
 .peak{left:auto!important;right:auto!important;width:min(300px,30vw);margin-left:44vw;opacity:.9}
 .traffic{width:110px;left:auto!important;right:auto!important;animation:traffic 26s linear infinite}@keyframes traffic{from{transform:translateX(105vw)}to{transform:translateX(-160px)}}
-.diver{width:46px;left:42%!important;right:auto!important;animation:sway 3s ease-in-out infinite}@keyframes sway{50%{transform:translate(6px,4px) rotate(6deg)}}
-.blimp{width:170px;left:36%!important;right:auto!important;animation:float 7s ease-in-out infinite}
-.balloon{width:54px;left:8%!important;right:auto!important;animation:float 5s ease-in-out infinite}.balloon.b2{left:40%!important;width:44px;animation-duration:6.5s}
+.diver{width:46px;left:100%;right:auto!important;animation:drift 30s linear infinite -12s}@keyframes sway{50%{transform:translate(6px,4px) rotate(6deg)}}
+.blimp{width:170px;left:100%;right:auto!important;animation:drift 70s linear infinite -38s}
+.balloon{width:54px;left:100%;right:auto!important;animation:drift 55s linear infinite -30s}.balloon.b2{width:44px;animation:drift 64s linear infinite -10s}
 @keyframes float{50%{transform:translateY(-10px)}}
-.heli{width:96px;left:4%!important;right:auto!important;animation:heli 16s linear infinite}.heli .rotor{animation:rot .15s linear infinite;transform-origin:60px 8px}@keyframes rot{50%{transform:scaleX(.2)}}@keyframes heli{0%,100%{transform:translateX(0)}50%{transform:translateX(18vw)}}
+.heli{width:96px;left:100%;right:auto!important;animation:drift 26s linear infinite -20s}.heli .rotor{animation:rot .15s linear infinite;transform-origin:60px 8px}@keyframes rot{50%{transform:scaleX(.2)}}@keyframes heli{0%,100%{transform:translateX(0)}50%{transform:translateX(18vw)}}
 .bank{height:90px}.bank i{position:absolute;bottom:0;height:70px;border-radius:999px;background:#fff;opacity:.92}.bank i::before,.bank i::after{content:"";position:absolute;bottom:30%;aspect-ratio:1;border-radius:50%;background:inherit}.bank i::before{left:12%;width:40%}.bank i::after{left:48%;width:30%}
 .birds{width:100%!important;height:30px}
-.geese{width:150px;left:36%!important;right:auto!important;animation:float 5s ease-in-out infinite}
-.vulture{width:70px;left:42%!important;right:auto!important;animation:float 4s ease-in-out infinite}
-.wballoon{width:40px;left:46%!important;right:auto!important;animation:float 6s ease-in-out infinite}
+#airport,#skyline{translate:calc(var(--gx,0) * 1vw) 0;transition:translate 3.2s cubic-bezier(.45,.05,.3,1)}
+.skybox.climb .rwy{animation:roll .35s linear infinite}.skybox.climb .taxi{animation:roll2 .5s linear infinite}.skybox.climb .rlights{animation:roll3 .35s linear infinite}
+@keyframes roll{to{background-position:-66px center}}@keyframes roll2{to{background-position:-36px 0}}@keyframes roll3{to{background-position:-40px 0}}
+.geese{width:150px;left:100%;right:auto!important;animation:drift 34s linear infinite -14s}
+.vulture{width:70px;left:100%;right:auto!important;animation:drift 30s linear infinite -9s}
+.wballoon{width:40px;left:100%;right:auto!important;animation:drift 60s linear infinite -25s}
 .traffic.t2{width:90px;animation:traffic2 34s linear infinite}@keyframes traffic2{from{transform:translateX(-160px)}to{transform:translateX(105vw)}}
 #skyline{position:absolute;left:50%!important;right:auto!important;transform:translateX(-50%);aspect-ratio:2/1;width:auto!important}
 body.playing #skyline{left:max(1vw,calc(26vw - 30vh))!important;transform:none}
@@ -576,11 +579,11 @@ function view(f,dur,ease,lock){const y=altY(f),c=lock&&W.c!=null?W.c:Math.max(0,
  $('world').style.transform=`translateY(${c}px)`;$('plane').style.bottom=(y-c)+'px';
  const pct=Math.min(1,f/38000);$('space').style.opacity=Math.max(0,(pct-.6)*1.3);$('plane').classList.toggle('flying',f>0)}
 function setAlt(climb){$('plane').classList.remove('sinking');const gain=st.gain||0;if(climb&&gain>0){const gp=$('gainpop');gp.textContent='+'+fmt(Math.round(gain/10)*10)+' ft';requestAnimationFrame(()=>{gp.style.left=getComputedStyle($('plane')).left;gp.style.bottom=(parseFloat($('plane').style.bottom)+$('plane').offsetHeight+10)+'px';gp.classList.remove('go');gp.offsetWidth;gp.classList.add('go')});const h=document.querySelector('.hud .alt2');h.classList.remove('bump');h.offsetWidth;h.classList.add('bump')}const to=Math.max(0,st.ft+gain),sky=$('sky');st.gain=0;
- if(climb&&gain>0){sky.classList.add('climb');setTimeout(()=>sky.classList.remove('climb'),1400)}
- countTo($('altNum'),shownFt,Math.round(to/10)*10,1400,'',0);shownFt=to;st.ft=to;view(to,1400);return Math.round(to/10)*10}
-function intro(){clearInterval(st.tm);st={i:0,pts:0,log:[],ft:0,gain:0};shownFt=0;$('finalCard').hidden=true;$('qcard').hidden=true;$('introCard').hidden=false;geo();view(0,0);$('altNum').textContent='0';
+ if(climb&&gain>0){sky.classList.add('climb');clearTimeout(st.ct);st.ct=setTimeout(()=>sky.classList.remove('climb'),3200);st.gx=Math.max(-60,(st.gx||0)-Math.min(22,6+gain/900));$('world').style.setProperty('--gx',st.gx)}
+ countTo($('altNum'),shownFt,Math.round(to/10)*10,3200,'',0);shownFt=to;st.ft=to;view(to,3200,climb?'cubic-bezier(.45,.05,.3,1)':null);return Math.round(to/10)*10}
+function intro(){clearInterval(st.tm);st={i:0,pts:0,log:[],ft:0,gain:0,gx:0};$('world').style.setProperty('--gx',0);shownFt=0;$('finalCard').hidden=true;$('qcard').hidden=true;$('introCard').hidden=false;geo();view(0,0);$('altNum').textContent='0';
  $('iTitle').textContent=game.title||'Your flight';{const R=game.rounds,ty=new Set(R.map(r=>r.type||'answer'));$('iHow').innerHTML=`<div><b>${game.timer>0?game.timer:'∞'}</b><span>${game.timer>0?'seconds per prompt':'no timer'}</span></div><div><b>${R.length}</b><span>prompt${R.length===1?'':'s'}</span></div><div><b>38k</b><span>feet to the top</span></div>`;const L=[];if(ty.has('answer'))L.push('Name the answer closest to the target number');if(ty.has('rarity'))L.push('Rarer answers climb higher');if(ty.has('number'))L.push('Guess the hidden number — the closer, the higher');if(game.timer>0)L.push('Answer fast: the plane sinks while the clock runs');$('iRules').innerHTML=L.map(x=>`<li>${esc(x)}</li>`).join('')}const n=game.rounds.length;$('iMeta').textContent=`${n} round${n===1?'':'s'}`+(game.timer>0?` · ${game.timer} seconds each`:' · no timer');dots();setTimeout(()=>$('startBtn').focus(),50)}
-function startGame(){st={i:0,pts:0,log:[],ft:0,gain:0};shownFt=0;$('finalCard').hidden=true;$('introCard').hidden=true;$('qcard').hidden=false;geo();view(0,0);$('altNum').textContent='0';showRound()}
+function startGame(){st={i:0,pts:0,log:[],ft:0,gain:0,gx:0};$('world').style.setProperty('--gx',0);shownFt=0;$('finalCard').hidden=true;$('introCard').hidden=true;$('qcard').hidden=false;geo();view(0,0);$('altNum').textContent='0';showRound()}
 function sink(){if(!(game.timer>0)||st.ft<=0)return;const frac=1/game.timer,drop=SINK*frac;st.ft=Math.max(0,st.ft-drop);shownFt=st.ft;$('altNum').textContent=fmt(Math.round(st.ft/10)*10);view(st.ft,1000,'linear',true);$('plane').classList.add('sinking')}
 new ResizeObserver(()=>{if(!$('playView').hidden){geo();view(st.ft||0,0)}}).observe($('sky'));
 function dots(){const n=game.rounds.length;$('segs').innerHTML=game.rounds.map((_,k)=>`<i class="${st.log&&st.log[k]?'g'+st.log[k].c:k===st.i&&!$('qcard').hidden?'now':''}"></i>`).join('');$('hudRound').textContent=$('qcard').hidden?(st.log&&st.log.length===n?'Landed':'Ready'):`${st.i+1} / ${n}`;$('dots').innerHTML=game.rounds.map((_,k)=>`<i class="${k<st.i?'done':k===st.i?'now':''}"></i>`).join('')}
