@@ -7,37 +7,37 @@
    "target": 2029,
    "unit": "",
    "script": "Sample intakes",
-   "recap": "",
+   "recap": "Each sample gets moved into its own spot in a fridge or freezer",
    "answers": [
     {
      "a": "Samples",
      "v": 2029,
-     "alt": "intakes, samples received"
+     "alt": "samples received, sample"
     },
     {
      "a": "Reagent orders",
      "v": 340,
-     "alt": "orders, purchase orders"
+     "alt": "orders, reagents. reagent"
     },
     {
      "a": "Inventory orders placed",
      "v": 526,
-     "alt": ""
+     "alt": "inventory, inventory orders"
     },
     {
      "a": "Items consumed",
      "v": 2830,
-     "alt": ""
+     "alt": "Consumed items, depleted, depleted items, items depleted"
     },
     {
      "a": "Robot calibrations",
      "v": 233,
-     "alt": ""
+     "alt": "robot cals, calibrations, calibration, cal"
     },
     {
      "a": "Intakes",
      "v": 486,
-     "alt": ""
+     "alt": "Sample Intakes"
     }
    ],
    "type": "answer"
