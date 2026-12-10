@@ -175,6 +175,13 @@ label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-
 .final li span{color:var(--mut);font-size:14px;white-space:nowrap}
 @media(max-width:760px){.play{grid-template-columns:minmax(0,1fr)}.skybox{min-height:320px}.pl{width:90px;margin-left:-45px}}
 </style>
+      <div class="qcard" id="introCard" hidden>
+        <p class="note">Ready for takeoff</p>
+        <h2 id="iTitle" style="font-size:clamp(32px,5vw,48px)"></h2>
+        <p id="iMeta" style="margin:0;font-size:18px;color:var(--mut);font-weight:600"></p>
+        <div class="row"><button class="pri" id="startBtn" type="button" style="min-height:64px;padding:0 40px;font-size:20px">Start</button></div>
+      </div>
+
       <div class="qcard" id="qcard">
         <div class="meta"><div><div class="lbl" id="roundLbl">Round 1 of 3</div><div class="dots" id="dots"></div></div>
           <div class="ring" id="ring" role="timer" aria-label="Time left"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="27"/><circle class="prog" id="ringProg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg><b id="ringNum">25</b></div></div>
@@ -389,7 +396,9 @@ function view(f,dur,ease,lock){const y=altY(f),c=lock&&W.c!=null?W.c:Math.max(0,
 function setAlt(climb){$('plane').classList.remove('sinking');const gain=st.gain||0,to=Math.max(0,st.ft+gain),sky=$('sky');st.gain=0;
  if(climb&&gain>0){sky.classList.add('climb');setTimeout(()=>sky.classList.remove('climb'),1400)}
  countTo($('altNum'),shownFt,Math.round(to/10)*10,1400,'',0);shownFt=to;st.ft=to;view(to,1400);return Math.round(to/10)*10}
-function startGame(){st={i:0,pts:0,log:[],ft:0,gain:0};shownFt=0;$('finalCard').hidden=true;$('qcard').hidden=false;geo();view(0,0);$('altNum').textContent='0';showRound()}
+function intro(){clearInterval(st.tm);st={i:0,pts:0,log:[],ft:0,gain:0};shownFt=0;$('finalCard').hidden=true;$('qcard').hidden=true;$('introCard').hidden=false;geo();view(0,0);$('altNum').textContent='0';
+ $('iTitle').textContent=game.title||'Your flight';const n=game.rounds.length;$('iMeta').textContent=`${n} round${n===1?'':'s'}`+(game.timer>0?` · ${game.timer} seconds each`:' · no timer');setTimeout(()=>$('startBtn').focus(),50)}
+function startGame(){st={i:0,pts:0,log:[],ft:0,gain:0};shownFt=0;$('finalCard').hidden=true;$('introCard').hidden=true;$('qcard').hidden=false;geo();view(0,0);$('altNum').textContent='0';showRound()}
 function sink(){if(!(game.timer>0)||st.ft<=0)return;const frac=1/game.timer,drop=SINK*frac;st.ft=Math.max(0,st.ft-drop);shownFt=st.ft;$('altNum').textContent=fmt(Math.round(st.ft/10)*10);view(st.ft,1000,'linear',true);$('plane').classList.add('sinking')}
 new ResizeObserver(()=>{if(!$('playView').hidden){geo();view(st.ft||0,0)}}).observe($('sky'));
 function dots(){$('dots').innerHTML=game.rounds.map((_,k)=>`<i class="${k<st.i?'done':k===st.i?'now':''}"></i>`).join('')}
@@ -435,9 +444,9 @@ function finish(){$('qcard').hidden=true;const f=$('finalCard');f.hidden=false;f
  const max=game.rounds.length*top(),ft=Math.round(st.ft/10)*10;
  $('fTitle').textContent=game.title||'Your flight';countTo($('fAlt'),0,ft,1600,'',0);$('fPts').textContent=`${st.pts} of ${max} points`;
  $('fList').innerHTML=st.log.map((l,k)=>`<li style="--d:${.3+k*.15}s"><b>${esc(l.a)}</b><span>${esc(l.g)}</span><b>+${l.p}</b></li>`).join('')}
-$('againBtn').onclick=startGame;
+$('againBtn').onclick=intro;$('startBtn').onclick=startGame;
 
-function mode(m){const p=m==='play';$('playView').hidden=!p;$('makeView').hidden=p;$('tabPlay').setAttribute('aria-selected',p);$('tabMake').setAttribute('aria-selected',!p);if(p)startGame();else{clearInterval(st.tm);clearInterval(st.typ)}}
+function mode(m){const p=m==='play';$('playView').hidden=!p;$('makeView').hidden=p;$('tabPlay').setAttribute('aria-selected',p);$('tabMake').setAttribute('aria-selected',!p);if(p)intro();else{clearInterval(st.tm);clearInterval(st.typ)}}
 $('tabMake').onclick=()=>mode('make');$('tabPlay').onclick=()=>mode('play');$('playNow').onclick=()=>mode('play');$('editBtn').onclick=()=>mode('make');
 renderMake(false);
 $('ghRepo').value=repo();$('ghKey').value=key()?'••••••••':'';
