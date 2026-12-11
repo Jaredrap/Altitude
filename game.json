@@ -1,6 +1,6 @@
 {
  "title": "Jared's 2026 Flight",
- "timer": 25,
+ "timer": 20,
  "rounds": [
   {
    "prompt": "Name something MPA LM handled about this many of in 2026",
@@ -1028,5 +1028,6 @@
    "Parking in UCity got worse, not better"
   ],
   "show": false
- }
+ },
+ "lastTimer": 20
 }
